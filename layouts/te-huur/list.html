@@ -11,7 +11,7 @@
 {{- $binnenkort := where $all "Params.status" "Binnenkort beschikbaar" -}}
 {{- $verhuurd := where $all "Params.status" "Verhuurd" -}}
 {{/* The full portfolio is shown, including rented units — that's the point, it
-     demonstrates scale. property-row.html renders a Verhuurd row as plain text
+     demonstrates scale. property-card.html renders a Verhuurd card dimmed and
      with no link, so nothing rented is ever clickable. */}}
 {{- $ordered := ($vrij | append $binnenkort | append $verhuurd) -}}
 {{- $statusesShown := 0 -}}
@@ -51,8 +51,8 @@
     </div>
     {{ end }}
 
-    <div class="plist" id="property-list">
-      {{ range $ordered }}{{ partial "property-row.html" . }}{{ end }}
+    <div class="feature-grid" id="property-list">
+      {{ range $ordered }}{{ partial "property-card.html" . }}{{ end }}
     </div>
 
     <p class="empty-note" id="filter-empty" hidden>Geen panden met deze status.</p>

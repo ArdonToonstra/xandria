@@ -1,15 +1,20 @@
-{{/* property-card.html — the larger treatment, used ONLY for listings that are
-     actually available. Everything else belongs in the register (property-row).
-     Giving a rented property this much space is what made the old homepage
-     advertise three things nobody could rent.
+{{/* property-card.html — a listing as a block in a feature-grid.
 
-     Same guard as property-row.html: a "Verhuurd" unit renders nothing here. */}}
+     Used for the te-huur listing page (every status, in block fashion) and
+     for the homepage's top picks (available only, guaranteed by the caller).
+     A "Verhuurd" unit still renders — the portfolio itself is the point, it
+     demonstrates the scale of what Xandria manages — but it's dimmed, its
+     title is plain text, and there is no price or call to action, since
+     there is nothing to click through to. */}}
 {{- $p := . -}}
 {{- $status := $p.Params.status | default "Verhuurd" -}}
-{{- if ne $status "Verhuurd" -}}
 {{- $slug := $status | lower | replaceRE "\\s+" "-" -}}
+{{- $gone := eq $status "Verhuurd" -}}
 
-<article class="feature">
+<article class="feature{{ if $gone }} feature--gone{{ end }}"
+         data-status="{{ $status }}"
+         data-price="{{ $p.Params.price | default 0 }}"
+         data-surface="{{ $p.Params.surface | default 0 }}">
   {{ with (index ($p.Params.images | default slice) 0) }}
     <div class="feature__media">
       <img src="{{ . | relURL }}" alt="{{ $p.Title | strings.TrimSpace }}" loading="lazy">
@@ -18,10 +23,10 @@
 
   <span class="status status--{{ $slug }}">{{ $status }}</span>
 
-  <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title | strings.TrimSpace }}</a></h3>
+  <h3>{{ if $gone }}{{ $p.Title | strings.TrimSpace }}{{ else }}<a href="{{ $p.RelPermalink }}">{{ $p.Title | strings.TrimSpace }}</a>{{ end }}</h3>
 
-  {{ with $p.Params.price }}
-    <p class="feature__price">&euro;{{ . }} <small>per maand</small></p>
+  {{ if and (not $gone) $p.Params.price }}
+    <p class="feature__price">&euro;{{ $p.Params.price }} <small>per maand</small></p>
   {{ end }}
 
   <ul class="prow__facts">
@@ -30,6 +35,7 @@
     {{ with $p.Params.bedrooms }}<li>{{ . }} {{ cond (eq . 1) "slaapkamer" "slaapkamers" }}</li>{{ end }}
   </ul>
 
+  {{ if not $gone }}
   <p><a class="btn btn--ghost btn--sm" href="{{ $p.RelPermalink }}">Bekijk dit pand</a></p>
+  {{ end }}
 </article>
-{{- end -}}

@@ -31,15 +31,15 @@ Open `http://localhost:1313` (or the port printed by Hugo).
 ## Design system
 
 The site has its own visual system; **Ananke's Tachyons stylesheet is deliberately
-not loaded**. `layouts/partials/site-style.html` links only Google Fonts and
+not loaded**. `layouts/partials/site-style.html` links only
 `assets/css/custom.css`. Re-adding the theme CSS restarts the specificity war that
 the old 1,450-line `!important` stylesheet existed to fight.
 
 - **Colour** — `--paper` ground, `--ink` text, `--ultra` (`#1800ad`, the logo blue)
   used as one full-bleed field on the homepage hero and nowhere else at that scale.
   `--slate` for secondary text, `--brick` only for "Binnenkort beschikbaar".
-- **Type** — `Archivo` (variable width + weight) does every structural job:
-  display, nav, register, tabular data. `Literata` is for running prose only.
+- **Type** — the `avenir` stack, same as pre-redesign (Tachyons' `.avenir` body
+  class). A system font, so no webfont is loaded.
 - **The 23.3 degree pitch** — measured off the two gables in `static/images/logo.svg`
   (apex `160.89,126.89` to eave `107.70,149.81`). It sets the hero skyline and the
   footer ridge. It is the one geometric constant; keep new geometry on it.

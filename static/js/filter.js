@@ -1,9 +1,9 @@
-// Filter the te-huur register by status.
-// Reads data-status off each row rather than scraping the visible label, so the
-// filter keeps working if the wording of a status ever changes.
+// Filter the te-huur listing by status.
+// Reads data-status off each card/row rather than scraping the visible label,
+// so the filter keeps working if the wording of a status ever changes.
 document.addEventListener('DOMContentLoaded', function () {
   var buttons = document.querySelectorAll('.filter-btn');
-  var rows = document.querySelectorAll('.prow');
+  var rows = document.querySelectorAll('.prow, .feature');
   var empty = document.getElementById('filter-empty');
   if (!buttons.length || !rows.length) return;
 

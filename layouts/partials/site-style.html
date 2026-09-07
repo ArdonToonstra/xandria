@@ -4,13 +4,9 @@
      and assets/css/custom.css was ~1450 lines of !important fighting it.
      If you re-add it, that war starts again.
 
-     Archivo carries every structural role (display, nav, register, data) via
-     its width axis; Literata is for running prose only.
+     Type is the same avenir stack the site used pre-redesign (Tachyons'
+     .avenir body class) — a system font, so no webfont link is needed here.
 */}}
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap">
 
 {{ with resources.Get "css/custom.css" }}
   {{ $css := . | resources.Minify | resources.Fingerprint }}

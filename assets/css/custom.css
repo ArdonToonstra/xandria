@@ -29,9 +29,9 @@
   --on-ultra-quiet:  #b9b3e8;
   --on-ultra-line:   #4a35c4;
 
-  /* Type */
-  --sans:  "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Literata", Georgia, "Times New Roman", serif;
+  /* Type — same stack the site used before the redesign (Ananke/Tachyons' .avenir) */
+  --sans:  "avenir next", avenir, "Helvetica Neue", Arial, sans-serif;
+  --serif: "avenir next", avenir, "Helvetica Neue", Arial, sans-serif;
 
   --t-xs:   0.8125rem;  /* 13 — register meta, status */
   --t-sm:   0.9375rem;  /* 15 — nav, labels */
@@ -495,6 +495,11 @@ body.nav-over-hero .hero { margin-top: -4.5rem; padding-top: 4.5rem; }
   gap: clamp(1.5rem, 4vw, 2.5rem);
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
 }
+
+/* Verhuurd: shown for portfolio proof, but nothing here is clickable, so it
+   reads as inert rather than as a broken or forgotten link. */
+.feature--gone h3 { color: var(--slate); }
+.feature--gone .feature__media img { filter: saturate(0.5); opacity: 0.8; }
 
 /* --------------------------------------------------------------------------
    8. Filters (te-huur)

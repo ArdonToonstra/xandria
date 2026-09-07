@@ -1,94 +1,123 @@
-{{ define "title" }}
-  Vastgoedontwikkeling, vastgoedbeheer, vastgoed verhuur | Xandria
-{{ end }}
+{{ define "title" }}Xandria | appartementen en garages in en rond Antwerpen{{ end }}
 
 {{ define "meta" }}
-  <meta name="description" content="Xandria is een familiebedrijf uit Antwerpen, gespecialiseerd in vastgoedontwikkeling, beheer en verhuur. Wij verhuren residentiële appartementen en parkeergarages, volledig in eigen beheer.">
+  <meta name="description" content="Xandria is een familiebedrijf uit Antwerpen. Wij kopen kleine appartementsgebouwen en garages, knappen ze op en verhuren ze zelf, zonder makelaar.">
 {{ end }}
 
-{{ define "head" }}
-  {{ partials.Include "carousel-scripts.html" . }}
-{{ end }}
-
-{{ define "body_classes" }}
-  avenir bg-near-white no-main-bottom-padding
-{{ end }}
+{{ define "body_classes" }}nav-over-hero{{ end }}
 
 {{ define "main" }}
-<div class="hero-section">
-  <div class="container hero-inner">
-    <div class="hero-text-box">
-  <h1 class="hero-title">Welkom bij Xandria</h1>
-      <p class="hero-subtitle">Betrouwbaar vastgoed in eigen beheer</p>
-      <p>Bij Xandria focussen we op kwalitatieve vastgoedontwikkeling, professioneel beheer en verhuur. Onze expertise ligt in residentiële appartementen en parkeergarages in en rond Antwerpen.</p>
-      <p>Als familiebedrijf houden we alles in eigen beheer, zodat u als verkoper of huurder kan rekenen op persoonlijke opvolging, duidelijke communicatie en betrouwbaarheid.</p>
-      <div class="hero-ctas">
-        <a class="btn-cta" href="{{ "/over-ons" | relURL }}">Over ons</a>
-        <a class="btn-cta" href="{{ "/te-huur" | relURL }}">Te huur</a>
-      </div>
-    </div>
 
-    <div class="hero-image">
-      <img src="{{ "/images/homepage-hero-banner-picture.png" | relURL }}" alt="Xandria vastgoed" />
-    </div>
-  </div>
-</div>
+{{- $all := where site.RegularPages "Section" "te-huur" -}}
+{{- $vrij := where $all "Params.status" "Beschikbaar" -}}
+{{- $binnenkort := where $all "Params.status" "Binnenkort beschikbaar" -}}
+{{- $verhuurd := where $all "Params.status" "Verhuurd" -}}
+{{/* The full portfolio is shown, including rented units — that's the point,
+     it demonstrates scale. property-row.html renders a Verhuurd row as plain
+     text with no link, so nothing rented is ever clickable. */}}
+{{- $ordered := ($vrij | append $binnenkort | append $verhuurd) -}}
 
-<section class="services-section">
-  <div class="container">
-    <h2 class="section-title">DIENSTEN</h2>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">🏗️</div>
-        <h3>Vastgoedontwikkeling</h3>
-        <p>Xandria koopt appartementen en parkeergarages aan en optimaliseert deze waar nodig.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🏠</div>
-        <h3>Verhuur</h3>
-        <p>Wij focussen ons op de verhuur van appartementen en parkeergarages in en rond Antwerpen.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🔧</div>
-        <h3>Vastgoedbeheer</h3>
-        <p>Van technisch onderhoud tot financieel beheer: wij houden het volledige vastgoedbeheer in eigen handen en garanderen zo een persoonlijke en kwalitatieve aanpak.</p>
-      </div>
-    </div>
-  </div>
-</section>
+{{/* ------------------------------------------------------------------ hero
+     Identity first, capability second: who they are before what they do. A
+     giant billboard claim read as a sales pitch; this states a plain fact
+     (family business, Antwerp) then explains what that means in practice,
+     in a quieter voice. Full ultramarine field stays — it's their real brand
+     colour and ties to the skyline and footer — but nothing here shouts. */}}
+<section class="hero">
+  <div class="wrap">
+    <h1 class="hero__statement">Xandria is een familiebedrijf uit Antwerpen.</h1>
+    <p class="lede">Wij kopen appartementen en garages, knappen ze op en verhuren ze zelf. Alles in eigen beheer, zonder makelaar.</p>
 
-<section class="featured-properties">
-  <div class="container">
-    <h2 class="section-title">BESCHIKBARE APPARTEMENTEN</h2>
-    <div class="properties-grid">
-      {{- $teHuurPages := where .Site.Pages "Section" "te-huur" -}}
-      {{- $allPages := where $teHuurPages "Kind" "page" -}}
-      {{- $available := where $allPages "Params.status" "Beschikbaar" -}}
-      {{- $shuffledAvailable := shuffle $available -}}
-      {{- $selected := slice -}}
-      {{- range $i, $p := $shuffledAvailable }}
-        {{- if lt (len $selected) 3 }}
-          {{- $selected = $selected | append $p -}}
-        {{- end -}}
-      {{- end -}}
-      {{- if lt (len $selected) 3 }}
-        {{- $remaining := where $allPages "Params.status" "ne" "Beschikbaar" -}}
-        {{- $shuffledRemaining := shuffle $remaining -}}
-        {{- range $i, $p := $shuffledRemaining }}
-          {{- if lt (len $selected) 3 }}
-            {{- $selected = $selected | append $p -}}
-          {{- end -}}
-        {{- end -}}
-      {{- end -}}
-      {{- range $selected }}
-        {{ partial "property-card.html" . }}
+    {{ partial "skyline.html" . }}
+
+    <div class="hero__status">
+      {{ if $vrij }}
+        <p>{{ len $vrij }} {{ cond (eq (len $vrij) 1) "pand is" "panden zijn" }} nu te huur.</p>
+        <a class="btn btn--on-ultra" href="{{ "/te-huur" | relURL }}">Bekijk wat vrij is</a>
+      {{ else if $binnenkort }}
+        <p>Op dit moment is alles verhuurd, maar {{ len $binnenkort }} {{ cond (eq (len $binnenkort) 1) "pand komt" "panden komen" }} binnenkort beschikbaar.</p>
+        <a class="btn btn--on-ultra" href="{{ "/te-huur" | relURL }}">Bekijk wat binnenkort vrijkomt</a>
+      {{ else }}
+        <p>Op dit moment is alles verhuurd. Laat weten wat u zoekt, dan nemen we contact op zodra er iets vrijkomt.</p>
+        <a class="btn btn--on-ultra" href="{{ "/contact" | relURL }}">Laat weten wat u zoekt</a>
       {{ end }}
     </div>
-    
-    <div class="view-all-section">
-      <a href="{{ "/te-huur" | relURL }}" class="btn-secondary btn-large">Bekijk Alle Appartementen</a>
+  </div>
+</section>
+
+{{/* --------------------------------------------------------------- wat we doen */}}
+<section class="band">
+  <div class="wrap">
+    <h2 class="section-head">Wat we doen</h2>
+
+    <div class="reg">
+      <div class="reg__row">
+        <div class="reg__term">Aankoop</div>
+        <p class="reg__desc">Wij kopen appartementen, garages en kleine gebouwen aan, en knappen ze op waar dat nodig is.</p>
+      </div>
+      <div class="reg__row">
+        <div class="reg__term">Verhuur</div>
+        <p class="reg__desc">Wij verhuren appartementen en garageboxen in en rond Antwerpen, rechtstreeks en zonder makelaar.</p>
+      </div>
+      <div class="reg__row">
+        <div class="reg__term">Beheer</div>
+        <p class="reg__desc">Technisch onderhoud en financieel beheer doen we zelf. U heeft één aanspreekpunt, ook na de verhuur.</p>
+      </div>
     </div>
   </div>
 </section>
+
+{{/* ----------------------------------------------------------- wat we verhuren */}}
+{{ if $all }}
+<section class="band--tight">
+  <div class="wrap">
+    <h2 class="section-head">Wat we verhuren</h2>
+
+    {{ if $vrij }}
+      {{ $featured := first 3 $vrij }}
+      {{ $rows := (after 3 $vrij) | append $binnenkort | append $verhuurd }}
+      <div class="feature-grid">
+        {{ range $featured }}{{ partial "property-card.html" . }}{{ end }}
+      </div>
+      {{ if $rows }}
+        <div class="plist u-mt-l">
+          {{ range first 5 $rows }}{{ partial "property-row.html" . }}{{ end }}
+        </div>
+      {{ end }}
+    {{ else }}
+      <div class="plist">
+        {{ range first 5 $ordered }}{{ partial "property-row.html" . }}{{ end }}
+      </div>
+    {{ end }}
+
+    <p class="u-mt-m">
+      <a class="btn btn--ghost" href="{{ "/te-huur" | relURL }}">Alle {{ len $all }} panden</a>
+    </p>
+  </div>
+</section>
+{{ end }}
+
+{{/* -------------------------------------------------------------- panden gezocht */}}
+{{ with site.GetPage "/panden" }}
+<section class="band--tight">
+  <div class="wrap">
+    <div class="panel panel--ultra rail">
+      <div class="rail__label">Voor eigenaars</div>
+      <div>
+        <h2 class="panel__head">Verkoopt u een klein appartementsgebouw?</h2>
+        <p class="u-short">Wij breiden ons bestand uit in de rand rond Antwerpen en kopen rechtstreeks van de eigenaar.</p>
+
+        {{ with .Params.property_types }}
+        <ul class="checklist">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{ end }}
+
+        <a class="btn btn--on-ultra" href="{{ .RelPermalink }}">Bekijk wat we zoeken</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
 
 {{ end }}

@@ -1,0 +1,48 @@
+{{/* property-row.html — one listing as a row in the register.
+
+     Ten identical cards that all say "Verhuurd" read as a graveyard. Ten rows
+     with aligned columns read as a portfolio, and the facts stay comparable
+     down the column, which is what someone scanning for a home actually does.
+
+     A rented ("Verhuurd") unit still shows — the portfolio itself is the point,
+     it demonstrates the scale of what Xandria manages — but its title is plain
+     text, never a link, and the row is dimmed. There is nothing to click
+     through to see; the content page still exists underneath for when the unit
+     is for rent again, but nothing on the site points at it.
+*/}}
+{{- $p := . -}}
+{{- $status := $p.Params.status | default "Verhuurd" -}}
+{{- $slug := $status | lower | replaceRE "\\s+" "-" -}}
+{{- $gone := eq $status "Verhuurd" -}}
+
+<div class="prow{{ if $gone }} prow--gone{{ end }}"
+     data-status="{{ $status }}"
+     data-price="{{ $p.Params.price | default 0 }}"
+     data-surface="{{ $p.Params.surface | default 0 }}">
+
+  {{ with (index ($p.Params.images | default slice) 0) }}
+    <div class="prow__thumb">
+      <img src="{{ . | relURL }}" alt="" loading="lazy" width="112" height="84">
+    </div>
+  {{ else }}
+    <div class="prow__thumb prow__thumb--empty" aria-hidden="true">Geen foto</div>
+  {{ end }}
+
+  <div class="prow__name">
+    {{ if $gone }}{{ $p.Title | strings.TrimSpace }}{{ else }}<a href="{{ $p.RelPermalink }}">{{ $p.Title | strings.TrimSpace }}</a>{{ end }}
+  </div>
+
+  <ul class="prow__facts">
+    {{ with $p.Params.gemeente }}<li>{{ . }}</li>{{ end }}
+    {{ with $p.Params.property_type }}<li>{{ . }}</li>{{ end }}
+    {{ with $p.Params.surface }}<li>{{ . }} m&sup2;</li>{{ end }}
+    {{ with $p.Params.bedrooms }}<li>{{ . }} {{ cond (eq . 1) "slaapkamer" "slaapkamers" }}</li>{{ end }}
+    {{ if $p.Params.garden }}<li>Tuin</li>{{ end }}
+    {{ if $p.Params.balcony }}<li>Balkon</li>{{ end }}
+    {{ if and (not $gone) $p.Params.price }}<li>&euro;{{ $p.Params.price }} per maand</li>{{ end }}
+  </ul>
+
+  <div class="prow__status">
+    <span class="status status--{{ $slug }}">{{ $status }}</span>
+  </div>
+</div>

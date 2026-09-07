@@ -1,30 +1,77 @@
-{{ define "main" }}
-  <div class="homepage-content">
-    <h1 class="page-title">Beschikbare panden</h1>
+{{ define "title" }}Te huur | Xandria{{ end }}
 
-    <div class="filter-buttons">
-      <button class="filter-btn active" data-status="all">Alles</button>
-      <button class="filter-btn" data-status="Beschikbaar">Beschikbaar</button>
-      <button class="filter-btn" data-status="Binnenkort beschikbaar">Binnenkort beschikbaar</button>
-      <button class="filter-btn" data-status="Verhuurd">Verhuurd</button>
+{{ define "meta" }}
+  <meta name="description" content="Alle appartementen, garages en panden van Xandria in en rond Antwerpen, met hun huidige status.">
+{{ end }}
+
+{{ define "main" }}
+
+{{- $all := .Pages -}}
+{{- $vrij := where $all "Params.status" "Beschikbaar" -}}
+{{- $binnenkort := where $all "Params.status" "Binnenkort beschikbaar" -}}
+{{- $verhuurd := where $all "Params.status" "Verhuurd" -}}
+{{/* The full portfolio is shown, including rented units — that's the point, it
+     demonstrates scale. property-row.html renders a Verhuurd row as plain text
+     with no link, so nothing rented is ever clickable. */}}
+{{- $ordered := ($vrij | append $binnenkort | append $verhuurd) -}}
+{{- $statusesShown := 0 -}}
+{{- if $vrij }}{{ $statusesShown = add $statusesShown 1 }}{{ end -}}
+{{- if $binnenkort }}{{ $statusesShown = add $statusesShown 1 }}{{ end -}}
+{{- if $verhuurd }}{{ $statusesShown = add $statusesShown 1 }}{{ end -}}
+
+<section class="band--tight">
+  <div class="wrap">
+    <h1>Te huur</h1>
+
+    <p class="lede u-mt-s">
+      {{ if and $vrij $binnenkort }}
+        {{ len $vrij }} {{ cond (eq (len $vrij) 1) "pand is" "panden zijn" }} nu te huur, en {{ len $binnenkort }} {{ cond (eq (len $binnenkort) 1) "pand komt" "panden komen" }} binnenkort beschikbaar. De rest van ons bestand staat hieronder.
+      {{ else if $vrij }}
+        {{ len $vrij }} van onze {{ len $all }} panden {{ cond (eq (len $vrij) 1) "is" "zijn" }} nu te huur. De rest staat hieronder zodat u ziet wat we in beheer hebben.
+      {{ else if $binnenkort }}
+        Op dit moment is niets vrij, maar {{ len $binnenkort }} van onze {{ len $all }} panden {{ cond (eq (len $binnenkort) 1) "komt" "komen" }} binnenkort beschikbaar.
+      {{ else if $all }}
+        Op dit moment is alles verhuurd. Hieronder ziet u ons volledige bestand, en dus ook wat er kan vrijkomen.
+      {{ else }}
+        Op dit moment is er niets te huur. Laat weten wat u zoekt, dan nemen we contact op zodra er iets vrijkomt.
+      {{ end }}
+    </p>
+  </div>
+</section>
+
+{{ if $all }}
+<section class="band--tight">
+  <div class="wrap">
+    {{ if gt $statusesShown 1 }}
+    <div class="filters" role="group" aria-label="Filter op status">
+      <button class="filter-btn active" data-status="all">Alles ({{ len $all }})</button>
+      {{ if $vrij }}<button class="filter-btn" data-status="Beschikbaar">Beschikbaar ({{ len $vrij }})</button>{{ end }}
+      {{ if $binnenkort }}<button class="filter-btn" data-status="Binnenkort beschikbaar">Binnenkort ({{ len $binnenkort }})</button>{{ end }}
+      {{ if $verhuurd }}<button class="filter-btn" data-status="Verhuurd">Verhuurd ({{ len $verhuurd }})</button>{{ end }}
+    </div>
+    {{ end }}
+
+    <div class="plist" id="property-list">
+      {{ range $ordered }}{{ partial "property-row.html" . }}{{ end }}
     </div>
 
-    <div class="listing-summary">
-      {{ $beschikbaar := where .Pages "Params.status" "Beschikbaar" }}
-      {{ $binnenkort := where .Pages "Params.status" "Binnenkort beschikbaar" }}
-      {{ $verhuurd := where .Pages "Params.status" "Verhuurd" }}
-
-      {{ range $beschikbaar }}
-        {{ partial "property-card.html" . }}
-      {{ end }}
-      {{ range $binnenkort }}
-        {{ partial "property-card.html" . }}
-      {{ end }}
-      {{ range $verhuurd }}
-        {{ partial "property-card.html" . }}
-      {{ end }}
+    <p class="empty-note" id="filter-empty" hidden>Geen panden met deze status.</p>
+  </div>
+</section>
+{{ else }}
+<section class="band--tight">
+  <div class="wrap">
+    <div class="panel rail">
+      <div class="rail__label">Niets gevonden?</div>
+      <div>
+        <h2 class="panel__head">Laat weten wat u zoekt</h2>
+        <p class="u-short u-quiet">Vertel ons in welke gemeente u zoekt en hoeveel slaapkamers u nodig heeft. Zodra er iets vrijkomt dat past, nemen we contact op.</p>
+        <a class="btn" href="{{ "/contact" | relURL }}">Laat weten wat u zoekt</a>
+      </div>
     </div>
   </div>
-  {{ partial "carousel-scripts.html" . }}
-  <script src="{{ "/js/filter.js" | relURL }}"></script>
+</section>
+{{ end }}
+
+{{ if gt $statusesShown 1 }}<script src="{{ "/js/filter.js" | relURL }}" defer></script>{{ end }}
 {{ end }}

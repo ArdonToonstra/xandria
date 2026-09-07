@@ -2,7 +2,7 @@
 date: 2025-09-16T10:00:00+02:00
 draft: false
 title: Over ons
-layout: over-ons
+type: over-ons
 meta_title: "Over ons | Xandria"
 meta_description: "Ontdek Xandria: een familiebedrijf in Antwerpen gespecialiseerd in de aankoop, optimalisatie en verhuur van appartementen en garages."
 hero_title: "Over Xandria"
@@ -20,8 +20,8 @@ vision_values:
     description: "Wederzijds respect en zorgvuldige opvolging van elk project"
   - title: "Zorgvuldigheid"
     description: "Ons doel is duurzame en kwalitatieve panden te garanderen waar bewoners zich goed voelen"
-cta_title: "Pand te koop"
-cta_text: "Bent u op zoek naar een betrouwbare partner in residentieel vastgoed of wilt u meer weten over onze aanpak? Wij staan klaar om u te helpen."
-cta_button_text: "Neem contact op"
-cta_button_link: "/contact"
+cta_title: "Verkoopt u een appartementsgebouw?"
+cta_text: "Wij kopen rechtstreeks van eigenaars in en rond Antwerpen, zonder makelaar en zonder omwegen. Bekijk welke panden we zoeken en waar we op letten."
+cta_button_text: "Bekijk wat we zoeken"
+cta_button_link: "/panden"
 ---

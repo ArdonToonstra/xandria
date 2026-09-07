@@ -29,28 +29,29 @@
 
     <div class="form-row">
       <div class="form-group">
-        <input type="text" id="voornaam" name="voornaam" placeholder=" " required>
-        <label for="voornaam">Voornaam<span class="req-star">*</span></label>
+        <label for="voornaam">Voornaam<span class="req-star" aria-hidden="true">*</span></label>
+        <input type="text" id="voornaam" name="voornaam" autocomplete="given-name" required>
       </div>
       <div class="form-group">
-        <input type="text" id="achternaam" name="achternaam" placeholder=" " required>
-        <label for="achternaam">Achternaam<span class="req-star">*</span></label>
+        <label for="achternaam">Achternaam<span class="req-star" aria-hidden="true">*</span></label>
+        <input type="text" id="achternaam" name="achternaam" autocomplete="family-name" required>
       </div>
     </div>
 
     <div class="form-group">
-      <input type="email" id="email" name="email" placeholder=" " required>
-      <label for="email">E-mail<span class="req-star">*</span></label>
+      <label for="email">E-mail<span class="req-star" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
     </div>
 
     <div class="form-group">
-      <input type="tel" id="telefoon" name="telefoon" placeholder=" ">
       <label for="telefoon">Telefoon</label>
+      <input type="tel" id="telefoon" name="telefoon" autocomplete="tel">
     </div>
 
     <div class="form-group">
-      <textarea id="bericht" name="bericht" placeholder=" " required></textarea>
-      <label for="bericht">Bericht<span class="req-star">*</span></label>
+      <label for="bericht">Waar bent u naar op zoek?<span class="req-star" aria-hidden="true">*</span></label>
+      <textarea id="bericht" name="bericht" required
+        placeholder="Bijvoorbeeld: 2 slaapkamers in Edegem of Mortsel, vanaf maart."></textarea>
     </div>
 
     {{/* Read secret from environment variable to avoid checking it into git */}}
@@ -59,7 +60,7 @@
     {{ end }}
 
     <div class="form-group">
-      <button type="submit" class="btn-cta">Verstuur</button>
+      <button type="submit" class="btn">Verstuur bericht</button>
     </div>
 
     <div id="form-status" aria-live="polite"></div>

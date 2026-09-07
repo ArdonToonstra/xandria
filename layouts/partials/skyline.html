@@ -1,0 +1,92 @@
+{{/* skyline.html — the portfolio drawn as a roofline.
+
+     One silhouette per property, grouped by gemeente, largest group first.
+     The roof profile carries the property type, so the drawing is readable
+     as data rather than ornament:
+
+       gable     appartement, huis
+       flat      garage, kantoor
+       sawtooth  industrieel / overig
+
+     Every pitch is 23.3° — measured off the two gables in the Xandria mark
+     (apex 160.89,126.89 → eave 107.70,149.81). Nothing here is hand-placed;
+     add a listing and the skyline grows a building.
+*/}}
+
+{{- $B    := 132.0 -}}{{/* baseline */}}
+{{- $TAN  := 0.4307 -}}{{/* tan(23.3°) */}}
+{{- $GAPIN := 9.0 -}}{{/* between buildings in a group */}}
+{{- $GAPGR := 46.0 -}}{{/* between groups */}}
+
+{{- $profiles := dict
+      "Appartement" (dict "w" 62.0 "wall" 72.0 "roof" "gable")
+      "Huis"        (dict "w" 50.0 "wall" 46.0 "roof" "gable")
+      "Garage"      (dict "w" 42.0 "wall" 24.0 "roof" "flat")
+      "Kantoor"     (dict "w" 74.0 "wall" 42.0 "roof" "flat")
+      "Overig"      (dict "w" 84.0 "wall" 44.0 "roof" "saw")
+-}}
+{{- $fallback := dict "w" 62.0 "wall" 58.0 "roof" "gable" -}}
+
+{{- $pages := where (where site.RegularPages "Section" "te-huur") "Params.gemeente" "!=" nil -}}
+
+{{- $groups := slice -}}
+{{- range $pages.GroupByParam "gemeente" -}}
+  {{- if .Key -}}
+    {{- $groups = $groups | append (dict "place" .Key "pages" .Pages "n" (len .Pages)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $groups = sort $groups "n" "desc" -}}
+
+{{- if $groups -}}
+{{- $x := 0.0 -}}
+{{- $n := 0 -}}
+{{- $shapes := "" -}}
+
+{{- range $gi, $g := $groups -}}
+  {{- if gt $gi 0 }}{{ $x = add $x $GAPGR }}{{ end -}}
+  {{- $gx0 := $x -}}
+
+  {{- range $pi, $p := $g.pages -}}
+    {{- if gt $pi 0 }}{{ $x = add $x $GAPIN }}{{ end -}}
+    {{- $pr := index $profiles (string $p.Params.property_type) | default $fallback -}}
+    {{- $w := $pr.w -}}{{- $wall := $pr.wall -}}
+    {{- $top := sub $B $wall -}}
+    {{- $d := printf "M %.2f %.2f V %.2f" $x $B $top -}}
+
+    {{- if eq $pr.roof "gable" -}}
+      {{- $rise := mul (div $w 2.0) $TAN -}}
+      {{- $d = printf "%s L %.2f %.2f L %.2f %.2f" $d (add $x (div $w 2.0)) (sub $top $rise) (add $x $w) $top -}}
+
+    {{- else if eq $pr.roof "saw" -}}
+      {{- $t := div $w 3.0 -}}
+      {{- $rise := mul $t $TAN -}}
+      {{- range $i := seq 0 2 -}}
+        {{- $lx := add $x (mul $t (float $i)) -}}
+        {{- $d = printf "%s L %.2f %.2f L %.2f %.2f" $d $lx (sub $top $rise) (add $lx $t) $top -}}
+      {{- end -}}
+
+    {{- else -}}
+      {{- $d = printf "%s H %.2f" $d (add $x $w) -}}
+    {{- end -}}
+
+    {{- $d = printf "%s V %.2f" $d $B -}}
+    {{/* The one orchestrated moment on the site: the skyline goes up left to
+         right. Delay is per building, so the sweep follows the drawing order. */}}
+    {{- $shapes = printf "%s<path class=\"skyline__building\" style=\"animation-delay:%dms\" d=\"%s\"/>" $shapes (mul $n 35) $d -}}
+    {{- $n = add $n 1 -}}
+    {{- $x = add $x $w -}}
+  {{- end -}}
+
+  {{- $unit := cond (eq $g.n 1) "pand" "panden" -}}
+  {{- $shapes = printf "%s<line class=\"skyline__base\" x1=\"%.2f\" y1=\"%.2f\" x2=\"%.2f\" y2=\"%.2f\"/><text class=\"skyline__place\" x=\"%.2f\" y=\"152\">%s</text><text class=\"skyline__count\" x=\"%.2f\" y=\"168\">%d %s</text>"
+        $shapes $gx0 (add $B 1.0) $x (add $B 1.0) $gx0 $g.place $gx0 $g.n $unit -}}
+{{- end -}}
+
+<div class="skyline">
+  <svg viewBox="0 0 {{ printf "%.0f" (add $x 6.0) }} 176"
+       role="img"
+       aria-label="Het bestand van Xandria: {{ range $i, $g := $groups }}{{ if $i }}, {{ end }}{{ $g.n }} in {{ $g.place }}{{ end }}.">
+    {{ $shapes | safeHTML }}
+  </svg>
+</div>
+{{- end -}}

@@ -1,0 +1,67 @@
+{{/* content/nl/panden.md sets `type: panden`, which routes it here.
+
+     Do NOT go back to a `layout:` front matter param + layouts/page/<name>.html —
+     that lookup was found to be Hugo-version-dependent: it worked on Hugo
+     0.140.2 but silently fell through to a bare, content-less single.html on
+     0.165.0 (verified). A dedicated type directory is Hugo's most fundamental
+     and stable lookup rule, the same mechanism te-huur/ already relies on. */}}
+{{ define "title" }}{{ .Params.meta_title | default .Title }}{{ end }}
+
+{{ define "meta" }}
+  <meta name="description" content="{{ .Params.meta_description }}">
+{{ end }}
+
+{{ define "main" }}
+
+<section class="band--tight">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro_text }}
+      <div class="lede u-mt">{{ . | markdownify }}</div>
+    {{ end }}
+  </div>
+</section>
+
+{{ with .Params.property_types }}
+<section class="band--tight">
+  <div class="wrap rail">
+    <div class="rail__label">{{ $.Params.looking_for_title | default "Wat we zoeken" }}</div>
+    <div class="reg">
+      {{ range . }}
+      <div class="reg__row reg__row--single">
+        <p class="reg__desc reg__desc--lead">{{ . | markdownify | plainify }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with .Params.criteria_items }}
+<section class="band">
+  <div class="wrap rail">
+    <div class="rail__label">{{ $.Params.criteria_title | default "Waar we op letten" }}</div>
+    <div>
+      {{ with $.Params.criteria_intro }}<p class="lede u-mb">{{ . | markdownify | plainify }}</p>{{ end }}
+      <ul class="checklist u-measure">
+        {{ range . }}<li>{{ . | markdownify | plainify }}</li>{{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="band--tight">
+  <div class="wrap">
+    <div class="panel panel--ultra rail">
+      <div class="rail__label">Volgende stap</div>
+      <div>
+        <h2 class="panel__head">{{ .Params.cta_title | default "Heeft u een geschikt pand?" }}</h2>
+        {{ with .Params.cta_text }}<p class="u-short">{{ . }}</p>{{ end }}
+        <a class="btn btn--on-ultra" href="{{ "/contact" | relURL }}">Neem contact op</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

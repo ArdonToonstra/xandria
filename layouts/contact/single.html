@@ -1,0 +1,17 @@
+{{/* content/nl/contact.md sets `type: contact`, which routes it here.
+
+     Deliberately not left to layouts/_default/single.html: which template Hugo
+     picks for an untyped root-level page (Kind=page, Type=page, Section="")
+     turned out to differ between Hugo versions — 0.140.2 and 0.165.0 disagreed
+     on _default/single.html vs the theme's own page/single.html. Giving every
+     real page here an explicit `type:` sidesteps that ambiguity entirely; only
+     give a future root page in the CMS a type once, and give it its own
+     layouts/<type>/single.html rather than relying on the _default fallback. */}}
+{{ define "main" }}
+<article class="band--tight">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    <div class="prose u-mt">{{ .Content }}</div>
+  </div>
+</article>
+{{ end }}

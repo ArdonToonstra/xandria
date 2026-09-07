@@ -1,15 +1,14 @@
+{{/* Last-resort fallback for a root-level page nobody gave a `type:` yet — e.g.
+     a new page created in the CMS. Whether this actually gets picked over
+     Ananke's own page/single.html was found to differ by Hugo version (0.140.2
+     vs 0.165.0 disagreed), so don't rely on it for a real page: give it a
+     `type: something` in front matter and a matching layouts/something/single.html
+     instead, the way over-ons, panden and contact all do. */}}
 {{ define "main" }}
-<article class="flex-l mw8 center ph3 flex-wrap justify-between">
-  <header class="mt4 w-100">
-    <div id="sharing" class="mt3 ananke-socials"></div>
-    <h1 class="f1 athelas mt3 mb1">{{ .Title }}</h1>
-
-  </header>
-  <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l">
-    {{ .Content }}
-    <ul class="pa0">
-      
-    </ul>
+<article class="band--tight">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    <div class="prose u-mt">{{ .Content }}</div>
   </div>
 </article>
 {{ end }}

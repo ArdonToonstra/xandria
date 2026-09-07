@@ -1,18 +1,15 @@
 <footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-grid">
-      
-      <!-- Company Info -->
-      <div class="footer-section">
-        <h3>{{ .Site.Title }}</h3>
-        <p>
-          Uw partner in vastgoedontwikkeling en -beheer in Antwerpen en omgeving.
-        </p>
+  <div class="site-footer__ridge" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <h2>Xandria</h2>
+        <p>Wij kopen kleine appartementsgebouwen in en rond Antwerpen, knappen ze op en verhuren ze zelf.</p>
       </div>
 
-      <!-- Navigation Links -->
-      <div class="footer-section">
-        <h4>Navigatie</h4>
+      <div>
+        <h2>Pagina's</h2>
         <ul class="footer-nav">
           <li><a href="{{ "/" | relURL }}">Home</a></li>
           <li><a href="{{ "/over-ons" | relURL }}">Over ons</a></li>
@@ -22,22 +19,17 @@
         </ul>
       </div>
 
-      <!-- Company Details -->
-      <div class="footer-section">
-        <h4>Bedrijfsgegevens</h4>
-        <div class="company-details">
-          <p><strong>Xandria bv</strong></p>
-          <p>BTW: BE0472.603.004</p>
-        </div>
+      <div>
+        <h2>Xandria bv</h2>
+        <ul class="footer-nav">
+          <li><a href="mailto:contact@xandria.be">contact@xandria.be</a></li>
+          <li>BTW BE 0472.603.004</li>
+        </ul>
       </div>
-
     </div>
 
-    <!-- Bottom Bar -->
-    <div class="footer-bottom">
-      <p class="footer-copyright">
-        © {{ now.Format "2006" }} {{ .Site.Title }}. Alle rechten voorbehouden.
-      </p>
+    <div class="site-footer__bottom">
+      &copy; {{ now.Format "2006" }} Xandria bv
     </div>
   </div>
 </footer>

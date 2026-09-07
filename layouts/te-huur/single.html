@@ -1,148 +1,125 @@
-{{ define "main" }}
-  <article class="listing-detail">
-    <h1>{{ .Title }}</h1>
-    
-    <div class="listing-layout">
-      
-      <!-- Images section -->
-      {{ if .Params.images }}
-      <div class="property-image-container">
-        <div class="property-carousel">
-          {{ range .Params.images }}
-            <div class="carousel-cell">
-              <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy" />
-            </div>
-          {{ end }}
-        </div>
-        <div class="carousel-nav">
-          <button class="carousel-prev" aria-label="Vorige">‹</button>
-          <button class="carousel-next" aria-label="Volgende">›</button>
-        </div>
-      </div>
-      {{ end }}
+{{ define "head" }}{{ partials.Include "carousel-scripts.html" . }}{{ end }}
 
-      <!-- Sidebar with specs and pricing -->
-      <aside class="listing-sidebar">
-        <div class="sidebar-section">
-          <p class="status-info">
-            <span class="status-badge status-{{ .Params.status | lower | replaceRE " " "-" }}">{{ .Params.status }}</span>
-          </p>
-          <p class="price-info">
-            <strong>Prijs:</strong> €{{ .Params.price }}/maand
-          </p>
-          {{ with .Params.vaste_kosten }}
-          <p class="additional-costs">
-            <strong>Vaste kosten:</strong> €{{ . }}/maand
-          </p>
-          {{ end }}
-          {{ with .Params.beschikbaar_vanaf }}
-          <p class="availability-date">
-            <strong>Beschikbaar vanaf:</strong> {{ . | time.Format ":date_long" }}
-          </p>
-          {{ end }}
-          
-          <!-- Property specs with icons -->
-          <div class="property-specs">
-            {{ with .Params.property_type }}
-            <div class="spec-item">
-              <span class="spec-item-icon">
-                {{- if eq . "Appartement" -}}🏢
-                {{- else if eq . "Huis" -}}🏠
-                {{- else if eq . "Kantoor" -}}💼
-                {{- else if eq . "Garage" -}}🚗
-                {{- else if eq . "Overig" -}}🏘️
-                {{- else -}}🏘️
-                {{- end -}}
-              </span>
-              <span>{{ . }}</span>
-            </div>
-            {{ end }}
-            {{ with .Params.gemeente }}
-            <div class="spec-item">
-              <span class="spec-item-icon">📍</span>
-              <span>{{ . }}</span>
-            </div>
-            {{ end }}
-            {{ with .Params.surface }}
-            <div class="spec-item">
-              <span class="spec-item-icon">📐</span>
-              <span>{{ . }}m²</span>
-            </div>
-            {{ end }}
-            
-            {{ with .Params.bedrooms }}
-            <div class="spec-item">
-              <span class="spec-item-icon">🛏️</span>
-              <span>{{ . }} slaapkamers</span>
-            </div>
-            {{ end }}
-            {{ if .Params.garden }}
-            <div class="spec-item">
-              <span class="spec-item-icon">🌿</span>
-              <span>Tuin</span>
-            </div>
-            {{ end }}
-            {{ if .Params.balcony }}
-            <div class="spec-item">
-              <span class="spec-item-icon">🪴</span>
-              <span>Balkon</span>
-            </div>
+{{ define "main" }}
+{{- $status := .Params.status | default "Verhuurd" -}}
+{{- $slug := $status | lower | replaceRE "\\s+" "-" -}}
+{{- $gone := eq $status "Verhuurd" -}}
+
+<article class="band--tight">
+  <div class="wrap">
+
+    <header class="listing__head">
+      <span class="status status--{{ $slug }}">{{ $status }}</span>
+      <h1 class="listing__title u-mt-s">{{ .Title | strings.TrimSpace }}</h1>
+      {{/* Several listings carry a gemeente that is already spelled out in the
+           address. Only append it when it adds something. */}}
+      {{- $addr := .Params.address | default "" -}}
+      {{- $gem := .Params.gemeente | default "" -}}
+      {{- $where := $addr -}}
+      {{- if and $gem (not (strings.Contains (lower $addr) (lower $gem))) -}}
+        {{- $where = cond (eq $addr "") $gem (printf "%s, %s" $addr $gem) -}}
+      {{- end -}}
+      {{ with $where }}<p class="listing__where">{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="listing__layout">
+
+      <div>
+        {{ with .Params.images }}
+        <div class="property-image-container">
+          <div class="property-carousel">
+            {{ range . }}
+              <div class="carousel-cell">
+                <img src="{{ . | relURL }}" alt="{{ $.Title | strings.TrimSpace }}" loading="lazy">
+              </div>
             {{ end }}
           </div>
-        </div>
-
-        {{ if or .Params.epc .Params.staat .Params.beglazing .Params.verwarming .Params.water .Params.mobiscore .Params.keuken .Params.badkamer .Params.parkeerplaats .Params.lift .Params.verdieping .Params.huisdieren }}
-        <div class="details sidebar-section">
-          <h3>Kenmerken</h3>
-          <ul>
-            {{ with .Params.epc }}<li><span>✓</span><strong>EPC:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.staat }}<li><span>✓</span><strong>Staat:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.beglazing }}<li><span>✓</span><strong>Beglazing:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.verwarming }}<li><span>✓</span><strong>Verwarming:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.water }}<li><span>✓</span><strong>Water:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.mobiscore }}<li><span>✓</span><strong>Mobiscore:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.keuken }}<li><span>✓</span><strong>Keuken:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.badkamer }}<li><span>✓</span><strong>Badkamer:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.parkeerplaats }}<li><span>✓</span><strong>Parkeerplaats:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.lift }}<li><span>✓</span><strong>Lift:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.verdieping }}<li><span>✓</span><strong>Verdieping:</strong>&nbsp;{{ . }}</li>{{ end }}
-            {{ with .Params.huisdieren }}<li><span>✓</span><strong>Huisdieren:</strong>&nbsp;{{ . }}</li>{{ end }}
-          </ul>
+          {{ if gt (len .) 1 }}
+          <div class="carousel-nav">
+            <button class="carousel-prev" type="button" aria-label="Vorige foto">&lsaquo;</button>
+            <button class="carousel-next" type="button" aria-label="Volgende foto">&rsaquo;</button>
+          </div>
+          {{ end }}
         </div>
         {{ end }}
 
-        {{ if .Params.address }}
-        <div class="map-container">
-          <iframe
-            width="100%"
-            height="250"
-            loading="lazy"
-            allowfullscreen
-            src="https://www.google.com/maps/embed/v1/place?key={{ site.Params.googleMapsApiKey }}&q={{ .Params.address | urlquery }}">
-          </iframe>
-        </div>
+        {{ with .Content }}
+          <div class="prose u-mt-m">{{ . }}</div>
         {{ end }}
 
-        <div class="contact-cta">
-          <a href="{{ "/contact" | relURL }}" class="btn-cta">Contact Opnemen</a>
+      </div>
+
+      <aside>
+        <div class="aside-block">
+          <h2 class="aside-block__head">{{ cond $gone "Huurprijs" "Te huur voor" }}</h2>
+          {{ with .Params.price }}
+            <p class="price-line">&euro;{{ . }} <small>per maand</small></p>
+          {{ else }}
+            <p class="price-line">Prijs op aanvraag</p>
+          {{ end }}
+          {{ with .Params.vaste_kosten }}
+            <p class="u-quiet">&euro;{{ . }} per maand vaste kosten</p>
+          {{ end }}
+          {{ with .Params.beschikbaar_vanaf }}
+            <p class="u-quiet">Vrij vanaf {{ . | time.Format "2 January 2006" }}</p>
+          {{ end }}
+
+          {{ if $gone }}
+            <p class="u-quiet">Dit pand is verhuurd. Laat weten wat u zoekt, dan nemen we contact op zodra er iets vergelijkbaars vrijkomt.</p>
+            <a class="btn" href="{{ "/contact" | relURL }}">Laat weten wat u zoekt</a>
+          {{ else }}
+            <a class="btn" href="{{ "/contact" | relURL }}">Plan een bezichtiging</a>
+          {{ end }}
         </div>
 
+        {{ $specs := slice
+            (dict "k" "Type"        "v" .Params.property_type)
+            (dict "k" "Oppervlakte" "v" (cond (ne .Params.surface nil) (printf "%v m²" .Params.surface) ""))
+            (dict "k" "Slaapkamers" "v" .Params.bedrooms)
+            (dict "k" "Verdieping"  "v" .Params.verdieping)
+            (dict "k" "Staat"       "v" .Params.staat)
+            (dict "k" "EPC"         "v" .Params.epc)
+            (dict "k" "Beglazing"   "v" .Params.beglazing)
+            (dict "k" "Verwarming"  "v" .Params.verwarming)
+            (dict "k" "Water"       "v" .Params.water)
+            (dict "k" "Keuken"      "v" .Params.keuken)
+            (dict "k" "Badkamer"    "v" .Params.badkamer)
+            (dict "k" "Lift"        "v" .Params.lift)
+            (dict "k" "Parkeerplaats" "v" .Params.parkeerplaats)
+            (dict "k" "Huisdieren"  "v" .Params.huisdieren)
+            (dict "k" "Mobiscore"   "v" .Params.mobiscore)
+            (dict "k" "Tuin"        "v" (cond .Params.garden "Ja" ""))
+            (dict "k" "Balkon"      "v" (cond .Params.balcony "Ja" ""))
+        }}
+        {{ $shown := where $specs "v" "!=" "" }}
+        {{ if $shown }}
+        <div class="aside-block">
+          <h2 class="aside-block__head">Kenmerken</h2>
+            {{ range $shown }}{{ if .v }}
+              <div class="specs__row">
+                <div class="specs__key">{{ .k }}</div>
+                <div class="specs__val">{{ .v }}</div>
+              </div>
+            {{ end }}{{ end }}
+        </div>
+        {{ end }}
+        {{ with .Params.address }}
+        {{ if site.Params.googleMapsApiKey }}
+        <div class="aside-block">
+          <h2 class="aside-block__head">Ligging</h2>
+          <div class="map-frame u-mt-s">
+            <iframe height="250" loading="lazy" allowfullscreen
+              title="Kaart van {{ . }}"
+              src="https://www.google.com/maps/embed/v1/place?key={{ site.Params.googleMapsApiKey }}&q={{ . | urlquery }}"></iframe>
+          </div>
+        </div>
+        {{ end }}
+        {{ end }}
+
+        <p><a href="{{ "/te-huur" | relURL }}">Terug naar alle panden</a></p>
       </aside>
 
-      <!-- Content section -->
-      <div class="content">
-        <h2 style="border-bottom: 2px solid #99c5ff;">Beschrijving</h2>
-        
-        <div>
-          {{ .Content }}
-        </div>
-      </div>
     </div>
-
-    <div class="back-to-overview">
-      <a href="{{ "/te-huur" | relURL }}" class="btn-secondary">Terug naar Overzicht</a>
-    </div>
-
-  </article>
-  {{ partial "carousel-scripts.html" . }}
+  </div>
+</article>
 {{ end }}

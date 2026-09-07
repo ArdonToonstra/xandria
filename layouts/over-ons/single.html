@@ -1,0 +1,67 @@
+{{/* content/nl/over-ons.md sets `type: over-ons`, which routes it here.
+
+     Do NOT go back to a `layout:` front matter param + layouts/page/<name>.html —
+     that lookup was found to be Hugo-version-dependent: it worked on Hugo
+     0.140.2 but silently fell through to a bare, content-less single.html on
+     0.165.0 (verified). A dedicated type directory is Hugo's most fundamental
+     and stable lookup rule, the same mechanism te-huur/ already relies on. */}}
+{{ define "title" }}{{ .Params.meta_title | default .Title }}{{ end }}
+
+{{ define "meta" }}
+  <meta name="description" content="{{ .Params.meta_description }}">
+{{ end }}
+
+{{ define "main" }}
+
+<section class="band--tight">
+  <div class="wrap">
+    <h1>{{ .Params.hero_title | default .Title }}</h1>
+    {{ with .Params.hero_text }}
+      <p class="lede u-mt">{{ . }}</p>
+    {{ end }}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap rail">
+    <div class="rail__label">{{ .Params.about_title | default "Wie we zijn" }}</div>
+    <div class="prose">
+      {{ with .Params.about_text }}<p>{{ . }}</p>{{ end }}
+      {{ with .Params.hero_subtitle }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </div>
+</section>
+
+{{ with .Params.vision_values }}
+<section class="band--tight">
+  <div class="wrap rail">
+    <div class="rail__label">{{ $.Params.vision_title | default "Onze visie" }}</div>
+    <div>
+      {{ with $.Params.vision_intro }}<p class="lede u-mb-m">{{ . }}</p>{{ end }}
+      <div class="reg">
+        {{ range . }}
+        <div class="reg__row">
+          <div class="reg__term">{{ .title }}</div>
+          <p class="reg__desc">{{ .description }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="band">
+  <div class="wrap">
+    <div class="panel panel--ultra rail">
+      <div class="rail__label">Voor eigenaars</div>
+      <div>
+        <h2 class="panel__head">{{ .Params.cta_title | default "Pand te koop" }}</h2>
+        {{ with .Params.cta_text }}<p class="u-short">{{ . }}</p>{{ end }}
+        <a class="btn btn--on-ultra" href="{{ .Params.cta_button_link | default "/contact" | relURL }}">{{ .Params.cta_button_text | default "Neem contact op" }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

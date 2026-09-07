@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="band--tight">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose u-mt">{{ . }}</div>{{ end }}
+    <ul class="plain-list u-mt-m">
+      {{ range .Pages }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

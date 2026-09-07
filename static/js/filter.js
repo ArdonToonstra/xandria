@@ -1,24 +1,27 @@
+// Filter the te-huur register by status.
+// Reads data-status off each row rather than scraping the visible label, so the
+// filter keeps working if the wording of a status ever changes.
 document.addEventListener('DOMContentLoaded', function () {
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const propertyCards = document.querySelectorAll('.property-card');
+  var buttons = document.querySelectorAll('.filter-btn');
+  var rows = document.querySelectorAll('.prow');
+  var empty = document.getElementById('filter-empty');
+  if (!buttons.length || !rows.length) return;
 
-  filterButtons.forEach(button => {
+  buttons.forEach(function (button) {
     button.addEventListener('click', function () {
-      // Manage active button state
-      filterButtons.forEach(btn => btn.classList.remove('active'));
+      buttons.forEach(function (b) { b.classList.remove('active'); });
       this.classList.add('active');
 
-      const statusToFilter = this.getAttribute('data-status');
+      var want = this.getAttribute('data-status');
+      var shown = 0;
 
-      propertyCards.forEach(card => {
-        const cardStatus = card.querySelector('.status-badge').textContent.trim();
-        
-        if (statusToFilter === 'all' || cardStatus === statusToFilter) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
+      rows.forEach(function (row) {
+        var match = want === 'all' || row.getAttribute('data-status') === want;
+        row.hidden = !match;
+        if (match) shown++;
       });
+
+      if (empty) empty.hidden = shown > 0;
     });
   });
 });

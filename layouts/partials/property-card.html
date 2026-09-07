@@ -1,99 +1,35 @@
-{{/* property-card.html
-   Expects the current context `.` to be a page repr        {{ if $page.Params.balcony }}
-        <div class="spec-item">
-          <span class="spec-icon">🪴</span>
-          <span class="spec-value">Balkon</span>
-        </div>
-        {{ end }}ng a listing
-*/}}
-{{- $page := . -}}
-{{- $isUnavailable := eq $page.Params.status "Verhuurd" -}}
-{{/* expose numeric values as data attributes for client-side sorting */}}
-{{ $price := cond (isset $page.Params "price") $page.Params.price 0 }}
-{{ $surface := cond (isset $page.Params "surface") $page.Params.surface 0 }}
-<div class="property-card" data-id="{{ with $page.File }}{{ .BaseFileName }}{{ else }}{{ $page.Title | urlize }}{{ end }}" data-price="{{ $price }}" data-surface="{{ $surface }}">
-  <div class="property-card-wrapper">
-    <div class="property-header">
-      <h3 class="property-title">{{ $page.Title }}</h3>
-      <div class="property-status">
-        <span class="status-badge status-{{ $page.Params.status | lower | replaceRE " " "-" }}">{{ $page.Params.status }}</span>
-      </div>
+{{/* property-card.html — the larger treatment, used ONLY for listings that are
+     actually available. Everything else belongs in the register (property-row).
+     Giving a rented property this much space is what made the old homepage
+     advertise three things nobody could rent.
+
+     Same guard as property-row.html: a "Verhuurd" unit renders nothing here. */}}
+{{- $p := . -}}
+{{- $status := $p.Params.status | default "Verhuurd" -}}
+{{- if ne $status "Verhuurd" -}}
+{{- $slug := $status | lower | replaceRE "\\s+" "-" -}}
+
+<article class="feature">
+  {{ with (index ($p.Params.images | default slice) 0) }}
+    <div class="feature__media">
+      <img src="{{ . | relURL }}" alt="{{ $p.Title | strings.TrimSpace }}" loading="lazy">
     </div>
+  {{ end }}
 
-    {{ with $page.Params.images }}
-    <div class="property-image-container{{ if $isUnavailable }} no-carousel{{ end }}">
-      <div class="property-carousel">
-        {{ range . }}
-          <div class="carousel-cell">
-            <img src="{{ . | relURL }}" alt="{{ $page.Title }}" loading="lazy" style="cursor: pointer;">
-          </div>
-        {{ end }}
-      </div>
-      {{ if not $isUnavailable }}
-      <div class="carousel-nav">
-        <button class="carousel-prev" type="button">&larr;</button>
-        <button class="carousel-next" type="button">&rarr;</button>
-      </div>
-      {{ end }}
-    </div>
-    {{ end }}
+  <span class="status status--{{ $slug }}">{{ $status }}</span>
 
-    <div class="property-details">
-      {{ if not $isUnavailable }}
-      <div class="property-price">€{{ $page.Params.price }}/maand</div>
-      {{ end }}
+  <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title | strings.TrimSpace }}</a></h3>
 
-      <div class="property-specs">
-        {{ with $page.Params.property_type }}
-        <div class="spec-item">
-          <span class="spec-icon">
-            {{- if eq . "Appartement" -}}🏢
-            {{- else if eq . "Huis" -}}🏠
-            {{- else if eq . "Kantoor" -}}💼
-            {{- else if eq . "Garage" -}}🚗
-            {{- else if eq . "Overig" -}}🏘️
-            {{- else -}}🏘️
-            {{- end -}}
-          </span>
-          <span class="spec-value">{{ . }}</span>
-        </div>
-        {{ end }}
+  {{ with $p.Params.price }}
+    <p class="feature__price">&euro;{{ . }} <small>per maand</small></p>
+  {{ end }}
 
-        {{ with $page.Params.surface }}
-        <div class="spec-item">
-          <span class="spec-icon">📐</span>
-          <span class="spec-value">{{ . }}m²</span>
-        </div>
-        {{ end }}
+  <ul class="prow__facts">
+    {{ with $p.Params.gemeente }}<li>{{ . }}</li>{{ end }}
+    {{ with $p.Params.surface }}<li>{{ . }} m&sup2;</li>{{ end }}
+    {{ with $p.Params.bedrooms }}<li>{{ . }} {{ cond (eq . 1) "slaapkamer" "slaapkamers" }}</li>{{ end }}
+  </ul>
 
-        {{ with $page.Params.gemeente }}
-        <div class="spec-item">
-          <span class="spec-icon">📍</span>
-          <span class="spec-value">{{ . }}</span>
-        </div>
-        {{ end }}
-
-        {{ with $page.Params.bedrooms }}
-        <div class="spec-item">
-          <span class="spec-icon">🛏️</span>
-          <span class="spec-value">{{ . }} slaapkamers</span>
-        </div>
-        {{ end }}
-
-        {{ if $page.Params.garden }}
-        <div class="spec-item">
-          <span class="spec-icon">🌿</span>
-          <span class="spec-value">Tuin</span>
-        </div>
-        {{ end }}
-
-      </div>
-
-      {{ if not $isUnavailable }}
-      <div class="property-action">
-        <a href="{{ $page.Permalink }}" class="btn-cta btn-small">Meer Info</a>
-      </div>
-      {{ end }}
-    </div>
-  </div>
-</div>
+  <p><a class="btn btn--ghost btn--sm" href="{{ $p.RelPermalink }}">Bekijk dit pand</a></p>
+</article>
+{{- end -}}

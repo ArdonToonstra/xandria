@@ -1,1447 +1,805 @@
 /* ==========================================================================
-   XANDRIA CUSTOM CSS - ORGANIZED & OPTIMIZED
+   XANDRIA — visual system
+   --------------------------------------------------------------------------
+   One geometric constant runs through this site: 23.3°, the roof pitch
+   measured off the two gables in the Xandria mark (apex 160.89,126.89 →
+   eave 107.70,149.81). It sets the hero skyline and the footer ridge.
+
+   Ananke's Tachyons stylesheet is no longer loaded (see partials/site-style.html),
+   so nothing here needs !important. Keep it that way.
    ========================================================================== */
 
-/* Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Bree+Serif:wght@400&family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap');
-
-/* ==========================================================================
-   1. CSS VARIABLES
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
 
 :root {
-  --xandria-primary: #1800ad;
-  --xandria-white: #ffffff;
-  --xandria-black: #000000;
-  --xandria-light-blue: #99c5ff;
-  --xandria-gray-light: #f8f9fa;
-  --xandria-gray-border: #e9ecef;
-}
-
-/* ==========================================================================
-   2. BASE TYPOGRAPHY
-   ========================================================================== */
-
-/* Primary Headings */
-h1, .f2, .f-subheadline-l {
-  font-family: 'Bree Serif', serif !important;
-  color: var(--xandria-primary) !important;
-  font-weight: 400 !important;
-}
-
-/* Secondary Headings */
-h2, .f3, .f4 {
-  font-family: 'Montserrat', sans-serif !important;
-  color: var(--xandria-black) !important;
-  font-weight: 600 !important;
-}
-
-/* Body Text & Small Headings */
-h3, h4, h5, h6, body, p, .f5, .f6 {
-  font-family: 'Open Sans', sans-serif !important;
-  color: var(--xandria-black) !important;
-}
-
-/* Content Lists - Override theme font inheritance */
-.nested-copy-line-height,
-.nested-copy-line-height p,
-.nested-copy-line-height ul,
-.nested-copy-line-height li,
-.measure-wide,
-.measure-wide p,
-.measure-wide ul,
-.measure-wide li {
-  font-family: 'Open Sans', sans-serif !important;
-}
-
-/* Brand Name Colored */
-.brand-name { 
-  color: var(--xandria-primary); 
-}
-
-/* ==========================================================================
-   3. LAYOUT CONTAINERS
-   ========================================================================== */
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.homepage-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* Remove extra bottom padding when needed */
-body.no-main-bottom-padding main { 
-  padding-bottom: 0 !important; 
-  margin-bottom: 0 !important;
-}
-
-/* ==========================================================================
-   4. BACKGROUND CLASSES
-   ========================================================================== */
-
-.bg-light {
-  background: var(--xandria-gray-light);
-}
-
-.bg-white {
-  background: white;
-}
-
-.bg-primary {
-  background: var(--xandria-primary);
-  color: white;
-}
-
-.bg-gradient {
-  background: linear-gradient(135deg, var(--xandria-primary) 0%, var(--xandria-light-blue) 100%);
-}
-
-/* ==========================================================================
-   5. BUTTONS & INTERACTIVE ELEMENTS
-   ========================================================================== */
-
-/* Primary CTA Buttons */
-.btn-cta, .call-to-action {
-  background-color: var(--xandria-primary);
-  color: var(--xandria-white);
-  padding: 12px 24px;
-  border-radius: 25px;
-  border: none;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.btn-cta:hover, .call-to-action:hover {
-  background-color: #1400a0;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(24, 0, 173, 0.3);
-  color: var(--xandria-white);
-  text-decoration: none;
-}
-
-/* Button Sizes */
-.btn-small {
-  padding: 8px 16px;
-  font-size: 0.9rem;
-}
-
-.btn-large {
-  padding: 16px 32px;
-  font-size: 1.1rem;
-}
-
-/* Secondary Buttons */
-.btn-secondary {
-  background-color: transparent;
-  color: var(--xandria-primary);
-  padding: 12px 24px;
-  border-radius: 25px;
-  border: 2px solid var(--xandria-primary);
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 500;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  background-color: var(--xandria-primary);
-  color: var(--xandria-white);
-  text-decoration: none;
-}
-
-/* Disabled Buttons */
-.btn-disabled {
-  display: inline-block;
-  background: #cccccc;
-  color: #666666;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  font-weight: 600;
-}
-
-/* ==========================================================================
-   6. NAVIGATION & HEADER
-   ========================================================================== */
-
-/* Site Header */
-.site-header {
-  background-color: var(--xandria-white) !important;
-  border-bottom: 2px solid var(--xandria-primary);
-}
-
-/* Navigation */
-.site-nav {
-  background: var(--xandria-white);
-  transition: all 0.25s ease;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-.site-nav--small {
-  padding-top: 6px;
-  padding-bottom: 6px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-}
-
-/* Logo */
-.site-logo {
-  display: inline-block;
-  vertical-align: middle;
-}
-
-.site-logo img,
-.site-logo__svg {
-  height: 72px;
-  width: auto;
-  display: block;
-  transition: height 0.25s ease;
-}
-
-.site-nav.site-nav--small .site-logo img,
-.site-nav.site-nav--small .site-logo__svg {
-  height: 48px;
-}
-
-/* Menu */
-.site-menu {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.site-menu a {
-  color: var(--xandria-black);
-  padding: 8px 14px;
-  border-radius: 6px;
-  transition: background 0.2s ease, color 0.2s ease;
-  display: inline-block;
-}
-
-.site-menu a:hover {
-  background: rgba(24,0,173,0.06);
-  color: var(--xandria-primary);
-}
-
-/* Contact CTA in Navigation */
-.site-menu a.nav-cta {
-  background: var(--xandria-primary);
-  color: var(--xandria-white);
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(24,0,173,0.18);
-}
-
-.site-menu a.nav-cta:hover {
-  background: #0f008f;
-  text-decoration: none;
-  color: var(--xandria-white);
-}
-
-/* Mobile Navigation */
-.site-nav__toggle {
-  display: none;
-  background: transparent;
-  border: none;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.hamburger {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--xandria-black);
-  position: relative;
-}
-
-.hamburger:before, 
-.hamburger:after {
-  content: '';
-  position: absolute;
-  left: 0;
-  width: 22px;
-  height: 2px;
-  background: var(--xandria-black);
-}
-
-.hamburger:before { top: -7px; }
-.hamburger:after { top: 7px; }
-
-/* Mobile Navigation Menu */
-.site-nav__menu {
-  display: block;
-}
-
-@media (max-width: 768px) {
-  .site-nav__menu {
-    display: none !important;
-    position: fixed;
-    top: 80px;
-    right: 1rem;
-    width: 200px;
-    background: white;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-    border-radius: 8px;
-    padding: 1rem;
-    z-index: 1000;
-  }
-  
-  .site-nav__menu.site-menu--open {
-    display: block !important;
-  }
-  
-  .site-nav__menu .site-menu {
-    display: flex !important;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .site-nav__menu .site-menu li {
-    display: block !important;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .site-nav__menu .site-menu a {
-    display: block !important;
-    padding: 0.75rem 1rem;
-    color: var(--xandria-black);
-    text-decoration: none;
-    border-radius: 6px;
-    transition: background 0.2s ease;
-  }
-  
-  .site-nav__menu .site-menu a:hover {
-    background: rgba(24,0,173,0.1);
-    color: var(--xandria-primary);
-  }
-}
-
-@media (min-width: 769px) {
-  .site-nav__menu {
-    display: block !important;
-  }
-}
-
-/* ==========================================================================
-   7. FOOTER
-   ========================================================================== */
-
-.site-footer {
-  background: #1a1a1a !important;
-  color: white !important;
-  padding: 3rem 1rem !important;
-  font-family: 'Open Sans', sans-serif !important;
-  margin-top: 0;
-}
-
-.site-footer * {
-  color: inherit !important;
-}
-
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-
-.footer-section h3 {
-  color: white !important;
-  margin: 0 0 1rem 0 !important;
-  font-size: 1.2rem !important;
-  font-family: 'Montserrat', sans-serif !important;
-  font-weight: 600 !important;
-}
-
-.footer-section h4 {
-  color: white !important;
-  margin: 0 0 1rem 0 !important;
-  font-size: 1rem !important;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: 'Montserrat', sans-serif !important;
-  font-weight: 600 !important;
-}
-
-.footer-section p {
-  color: rgba(255, 255, 255, 0.7) !important;
-  margin: 0 !important;
-  line-height: 1.5 !important;
-  font-family: 'Open Sans', sans-serif !important;
-}
-
-.footer-section .contact-info p {
-  margin: 0 0 0.5rem 0 !important;
-}
-
-.footer-section .contact-info a {
-  color: white !important;
-  text-decoration: none !important;
-  font-family: 'Open Sans', sans-serif !important;
-}
-
-.footer-section .contact-info a:hover {
-  color: rgba(153, 197, 255, 1) !important;
-}
-
-.company-details p {
-  margin: 0 0 0.3rem 0 !important;
-  font-size: 0.9rem !important;
-}
-
-.company-details p:first-child {
-  margin-bottom: 0.8rem !important;
-}
-
-.footer-nav {
-  list-style: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.footer-nav li {
-  margin-bottom: 0.5rem !important;
-}
-
-.footer-nav a {
-  color: rgba(255, 255, 255, 0.8) !important;
-  text-decoration: none !important;
-  transition: color 0.3s ease !important;
-}
-
-.footer-nav a:hover {
-  color: white !important;
-}
-
-.footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer-copyright {
-  margin: 0 !important;
-  font-size: 0.9rem !important;
-  color: rgba(255, 255, 255, 0.6) !important;
-}
-
-/* ==========================================================================
-   8. HERO SECTIONS
-   ========================================================================== */
-
-/* Main Hero */
-.hero-section {
-  background: linear-gradient(135deg, var(--xandria-primary) 0%, var(--xandria-light-blue) 100%);
-  color: var(--xandria-white);
-  padding: 5rem 0;
-  display: flex;
-  align-items: center;
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.hero-text-box {
-  padding: 0 2rem 0 0;
-}
-
-.hero-title {
-  font-family: 'Bree Serif', serif !important;
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
-  color: var(--xandria-white) !important;
-  line-height: 1.2;
-}
-
-.hero-subtitle {
-  font-family: 'Open Sans', sans-serif;
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
-  opacity: 0.9;
-  text-align: left;
-  color: rgba(255,255,255,0.9);
-}
-
-.hero-ctas {
-  display: flex;
-  gap: 1rem;
-}
-
-.hero-image img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-}
-
-/* Ensure hero text stays white */
-.hero-section,
-.hero-section .hero-text-box,
-.hero-section .hero-text-box h1,
-.hero-section .hero-text-box h2,
-.hero-section .hero-text-box h3,
-.hero-section .hero-text-box p,
-.hero-section .hero-text-box a {
-  color: var(--xandria-white) !important;
-}
-
-/* ==========================================================================
-   9. PAGE SECTIONS
-   ========================================================================== */
-
-/* Page Titles */
-.page-title {
-  font-family: 'Bree Serif', serif;
-  color: var(--xandria-primary);
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.section-title {
-  font-family: 'Bree Serif', serif;
-  font-size: 2.5rem;
-  color: var(--xandria-primary);
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-/* Services Section */
-.services-section {
-  background: var(--xandria-gray-light);
-  padding: 4rem 0;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-}
-
-.service-card {
-  background: var(--xandria-white);
-  padding: 2rem;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-4px);
-}
-
-.service-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.service-card h3 {
-  font-family: 'Montserrat', sans-serif;
-  color: var(--xandria-primary);
-  margin-bottom: 1rem;
-}
-
-.service-card p {
-  font-family: 'Open Sans', sans-serif;
-  color: #666;
-  line-height: 1.6;
-}
-
-/* CTA Section */
-.cta-section {
-  padding: 2rem 0 0 0;
-  text-align: center;
-  margin-bottom: 0;
-}
-
-.cta-section h2 {
-  font-family: 'Bree Serif', serif;
-  font-size: 2.5rem;
-  color: white !important;
-  margin-bottom: 2rem;
-}
-
-.cta-section .cta-text {
-  font-size: 1rem;
-  color: white !important;
-  margin-bottom: 3rem;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-  padding: 0 1rem;
-}
-
-.cta-section .cta-text p {
-  margin-bottom: 1.5rem;
-  color: white !important;
-}
-
-.cta-section .btn-secondary {
-  background: transparent;
-  color: white;
-  border: 2px solid white;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  font-family: 'Montserrat', sans-serif;
-  display: inline-block;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  margin-bottom: 4rem;
-}
-
-.cta-section .btn-secondary:hover {
-  background: white;
-  color: var(--xandria-primary);
-  transform: translateY(-2px);
-}
-
-/* ==========================================================================
-   10. PROPERTY CARDS & LISTINGS
-   ========================================================================== */
-
-/* Property Grid */
-.properties-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-/* View All Section */
-.view-all-section {
-  text-align: center;
-  margin: 3rem 0 4rem 0;
-  padding: 2rem 0;
-}
-
-.listing-summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 1.5rem;
-  align-items: stretch;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* Property Card */
-.property-card {
-  background: var(--xandria-white);
-  border: 1px solid var(--xandria-gray-border);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.property-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(24, 0, 173, 0.15);
-}
-
-.property-card-wrapper {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.property-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 1.5rem 1.5rem 1rem;
-}
-
-.property-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--xandria-primary);
+  /* Colour — Antwerp brick-and-slate, with the logo blue as the one loud note */
+  --paper:      #e7e8ec;   /* page ground */
+  --paper-lift: #f3f4f7;   /* raised rows and panels */
+  --ink:        #151a38;   /* body text                     13.6:1 on paper */
+  --ultra:      #1800ad;   /* the logo blue                 10.4:1 on paper */
+  --slate:      #5a6081;   /* secondary text                 5.0:1 on paper */
+  --brick:      #a34a2c;   /* "binnenkort beschikbaar"       4.8:1 on paper */
+  --line:       #c3c6d2;   /* hairlines */
+  --line-soft:  #d6d8e1;
+
+  /* On the ultramarine field */
+  --on-ultra:        #ffffff;
+  --on-ultra-quiet:  #b9b3e8;
+  --on-ultra-line:   #4a35c4;
+
+  /* Type */
+  --sans:  "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+
+  --t-xs:   0.8125rem;  /* 13 — register meta, status */
+  --t-sm:   0.9375rem;  /* 15 — nav, labels */
+  --t-base: 1.0625rem;  /* 17 — UI text */
+  --t-md:   1.3125rem;  /* 21 — lead, prose */
+  --t-lg:   1.5rem;     /* 24 */
+  --t-xl:   2.25rem;    /* 36 */
+  --t-2xl:  3rem;       /* 48 */
+
+  /* Measure */
+  --measure:      62ch;
+  --measure-wide: 74ch;
+
+  /* Layout */
+  --wrap:   1180px;
+  --rail:   9.25rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --band:   clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset and base elements
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
   margin: 0;
-  flex-grow: 1;
-  padding-right: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-base);
+  font-variation-settings: "wdth" 100, "wght" 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Image Carousel */
-.property-image-container {
-  position: relative;
-  height: 280px;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  background: #f5f5f5;
-}
-
-.property-carousel {
-  width: 100%;
-  height: 100%;
-  line-height: 0;
-}
-
-.carousel-cell {
-  width: 100%;
-  height: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.carousel-cell img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.2s ease;
-}
-
-.carousel-cell img:hover {
-  transform: scale(1.02);
-}
-
-/* Carousel Navigation */
-.carousel-nav {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: space-between;
-  padding: 0 1rem;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.carousel-prev, 
-.carousel-next {
-  background: rgba(255, 255, 255, 0.95);
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: var(--xandria-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  transition: all 0.18s ease;
-  pointer-events: auto;
-  opacity: 0;
-}
-
-.property-image-container:hover .carousel-prev,
-.property-image-container:hover .carousel-next {
-  opacity: 1;
-}
-
-.carousel-prev:hover, 
-.carousel-next:hover {
-  background: var(--xandria-primary);
-  color: var(--xandria-white);
-  transform: scale(1.1);
-}
-
-/* Property Details */
-.property-details {
-  padding: 1.5rem;
-  padding-bottom: 4rem;
-  flex-grow: 1;
-  position: relative;
-}
-
-.property-price {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--xandria-primary);
-  margin-bottom: 1rem;
-  padding: 0 1rem 1rem;
-}
-
-.property-specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.spec-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--xandria-gray-light);
-  padding: 0.5rem 0.75rem;
-  border-radius: 20px;
-  font-family: 'Open Sans', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.spec-icon, 
-.spec-item-icon {
-  font-size: 1rem;
-}
-
-/* Property Action Button */
-.property-action {
-  position: absolute;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 2;
-}
-
-.property-action .btn-cta {
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
-  border-radius: 6px;
-  background: var(--xandria-primary);
-  color: var(--xandria-white);
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  display: inline-block;
-}
-
-/* ==========================================================================
-   11. STATUS BADGES
-   ========================================================================== */
-
-.status-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-family: 'Open Sans', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.status-beschikbaar {
-  background-color: #d4edda;
-  color: #155724;
-}
-
-.status-verhuurd {
-  background-color: #f8d7da;
-  color: #721c24;
-}
-
-.status-binnenkort,
-.status-binnenkort-beschikbaar {
-  background-color: #fff3cd;
-  color: #856404;
-}
-
-.status-niet-beschikbaar {
-  background: #ff4d4f;
-  color: white;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   12. FILTER BUTTONS
-   ========================================================================== */
-
-.filter-buttons {
-  text-align: center;
-  margin-bottom: 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.filter-btn {
-  background-color: #f0f0f0;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  color: #333;
-  cursor: pointer;
-  font-size: 1rem;
+h1, h2, h3, h4 {
   margin: 0;
-  padding: 0.5rem 1.5rem;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.filter-btn:hover {
-  background-color: #e0e0e0;
-}
-
-.filter-btn.active {
-  background-color: #333;
-  color: #fff;
-  border-color: #333;
-}
-
-/* ==========================================================================
-   13. SINGLE PROPERTY PAGE
-   ========================================================================== */
-
-.listing-detail {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.listing-detail h1 {
-  font-family: 'Bree Serif', serif;
-  color: var(--xandria-primary);
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.listing-layout {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: auto auto auto;
-  gap: 2rem;
-  align-items: start;
-}
-
-/* Desktop grid layout */
-.property-image-container {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.listing-sidebar {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  position: sticky;
-  top: 2rem;
-}
-
-.content {
-  grid-column: 1;
-  grid-row: 2;
-  margin-top: 2rem;
-}
-
-.content h2 {
-  font-family: 'Montserrat', sans-serif;
-  color: #1800ad;
-  /* border-bottom: 2px solid #99c5ff; */
-  padding-bottom: 0.5rem;
-}
-
-.content div {
-  font-family: 'Open Sans', sans-serif;
-  line-height: 1.6;
-  font-size: 1.1rem;
-}
-
-/* Sidebar Sections */
-.sidebar-section {
-  background: #f8f9fa;
-  padding: 1.5rem;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-}
-
-.sidebar-section .status-info {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-}
-
-.sidebar-section .price-info {
-  font-size: 1.25rem;
+  font-family: var(--sans);
   font-weight: 600;
-  color: #1800ad;
-  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
-.sidebar-section .additional-costs,
-.sidebar-section .availability-date {
-  font-size: 1rem;
-  margin-top: 0.5rem;
+h1 { font-size: var(--t-2xl); font-variation-settings: "wdth" 88, "wght" 650; }
+h2 { font-size: var(--t-xl);  font-variation-settings: "wdth" 92, "wght" 600; }
+h3 { font-size: var(--t-lg);  font-variation-settings: "wdth" 96, "wght" 600; }
+h4 { font-size: var(--t-base); font-variation-settings: "wdth" 100, "wght" 600; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--ultra); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
+li { margin-bottom: 0.4em; }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+main { display: block; }
+
+:focus-visible {
+  outline: 2px solid var(--ultra);
+  outline-offset: 3px;
+  border-radius: 1px;
 }
 
-/* Property Details */
-.details h3 {
-  font-family: 'Montserrat', sans-serif;
-  color: #1800ad;
-  margin-bottom: 1rem;
-  border-bottom: none !important;
-}
+::selection { background: var(--ultra); color: #fff; }
 
-.details ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.details li {
-  margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
-}
-
-.details li span {
-  color: #1800ad;
-  margin-right: 0.5rem;
-}
-
-.contact-cta {
-  text-align: center;
-}
-
-.contact-cta .btn-cta {
-  display: block;
-  width: 100%;
-  margin-bottom: 1rem;
-}
-
-.map-container {
-  margin-top: 2rem;
-}
-
-.map-container iframe {
-  border: 0;
-  border-radius: 12px;
-}
-
-.back-to-overview {
-  text-align: center;
-  margin-top: 3rem;
-}
-
-/* ==========================================================================
-   14. CONTACT FORMS
-   ========================================================================== */
-
-.contact-form {
-  max-width: 700px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background: var(--xandria-white);
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(24, 0, 173, 0.1);
-}
-
-/* Honeypot field - hidden from humans, visible to bots
-   Uses position absolute to avoid layout shift, opacity 0 for invisibility,
-   and pointer-events none to prevent accidental interaction */
-.contact-form .hp-field {
+.skip-link {
   position: absolute;
   left: -9999px;
-  opacity: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.75rem 1rem;
 }
+.skip-link:focus { left: 0; }
 
-.contact-form .form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
+/* --------------------------------------------------------------------------
+   3. Layout primitives
+   -------------------------------------------------------------------------- */
 
-.contact-form .form-group {
-  margin-bottom: 1.5rem;
-  position: relative;
-}
-
-.contact-form label {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  font-family: 'Open Sans', sans-serif;
-  color: var(--xandria-primary);
-  opacity: 0.7;
-  pointer-events: none;
-  transition: all 0.2s ease;
-  background-color: var(--xandria-white);
-  padding: 0 4px;
-}
-
-.contact-form input:focus + label,
-.contact-form input:not(:placeholder-shown) + label,
-.contact-form textarea:focus + label,
-.contact-form textarea:not(:placeholder-shown) + label {
-  top: -10px;
-  left: 10px;
-  font-size: 0.85rem;
-  color: var(--xandria-primary);
-  font-weight: 600;
-  background-color: var(--xandria-white);
-  padding: 0 4px;
-}
-
-.contact-form input[type="text"],
-.contact-form input[type="email"],
-.contact-form input[type="tel"],
-.contact-form textarea {
+.wrap {
   width: 100%;
-  padding: 12px;
-  border: 1px solid var(--xandria-gray-border);
-  border-radius: 8px;
-  font-family: 'Open Sans', sans-serif;
-  font-size: 1rem;
-  transition: border-color 0.3s, box-shadow 0.3s;
-  background-color: transparent;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.contact-form input::placeholder {
-  color: transparent;
+/* Vertical rhythm lives only here, so section classes never fight each other. */
+.band { padding-block: calc(var(--band) * 0.5); }
+.band--tight { padding-block: calc(var(--band) * 0.3); }
+
+/* The register grid: a marginal rail carrying labels, content to its right. */
+.rail {
+  display: grid;
+  gap: 0.5rem 2.5rem;
+  grid-template-columns: 1fr;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: var(--xandria-primary);
-  box-shadow: 0 0 0 3px rgba(24, 0, 173, 0.1);
+.rail__label {
+  font-size: var(--t-sm);
+  font-variation-settings: "wdth" 92, "wght" 600;
+  color: var(--slate);
+  padding-top: 0.3em;
 }
 
-.contact-form textarea {
-  min-height: 150px;
-  resize: vertical;
+.prose {
+  font-family: var(--serif);
+  font-size: var(--t-md);
+  line-height: 1.62;
+  max-width: var(--measure);
+}
+.prose p { margin-bottom: 0.9em; }
+.prose strong { font-weight: 600; }
+.prose h2, .prose h3 {
+  font-size: var(--t-lg);
+  font-variation-settings: "wdth" 94, "wght" 620;
+  margin: 1.7em 0 0.45em;
+}
+.prose ul { padding-left: 0; list-style: none; }
+.prose ul li { padding-left: 1.1em; position: relative; }
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.5em;
+  height: 1px;
+  background: var(--slate);
 }
 
-/* Form Status Messages */
-#form-status {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: 500;
-  display: none;
+.lede {
+  font-family: var(--serif);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  max-width: var(--measure);
 }
 
-#form-status.success {
-  background-color: #d4edda;
-  color: #155724;
-  display: block;
+.section-head { font-size: var(--t-xl); margin-bottom: 2rem; }
+
+/* --------------------------------------------------------------------------
+   4. Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: var(--t-base);
+  font-variation-settings: "wdth" 96, "wght" 600;
+  line-height: 1;
+  padding: 0.85em 1.35em;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 120ms linear, color 120ms linear, border-color 120ms linear;
+}
+.btn:hover { background: var(--ultra); border-color: var(--ultra); color: #fff; }
+
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.btn--on-ultra { background: var(--on-ultra); border-color: var(--on-ultra); color: var(--ultra); }
+.btn--on-ultra:hover { background: transparent; border-color: var(--on-ultra); color: var(--on-ultra); }
+
+.btn--sm { font-size: var(--t-sm); padding: 0.7em 1em; }
+
+/* --------------------------------------------------------------------------
+   5. Navigation
+   -------------------------------------------------------------------------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--ultra);
 }
 
-#form-status.error {
-  background-color: #f8d7da;
-  color: #721c24;
-  display: block;
-}
-
-#form-status.sending {
-  background-color: #fff3cd;
-  color: #856404;
-  display: block;
-}
-
-/* ==========================================================================
-   15. PAGE-SPECIFIC STYLES
-   ========================================================================== */
-
-/* Panden Page */
-.panden-page .property-type-item {
-  transition: all 0.3s ease;
-}
-
-.panden-page .property-type-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(24, 0, 173, 0.15);
-  background: white;
-}
-
-.panden-page .criteria-item {
-  transition: all 0.3s ease;
-}
-
-.panden-page .criteria-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(24, 0, 173, 0.15);
-}
-
-/* Contact Banner */
-.contact-banner {
-  background: linear-gradient(90deg, rgba(24,0,173,0.06) 0%, rgba(153,197,255,0.12) 100%);
-  color: rgba(24,0,173,1);
-  padding: 2rem 0;
-  border-top: 1px solid var(--xandria-gray-border);
-}
-
-.contact-banner-inner {
+.site-nav__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
+  min-height: 4.5rem;
 }
 
-.contact-banner-text h3 {
-  margin: 0;
-  font-family: 'Bree Serif', serif;
-  font-size: 1.5rem;
+.site-logo { display: inline-flex; color: inherit; }
+.site-logo__svg {
+  width: 8.75rem;
+  height: auto;
+  fill: currentColor;
+  transition: width 140ms linear;
 }
 
-.contact-banner-actions {
+.site-menu {
   display: flex;
-  gap: 1rem;
   align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
+.site-menu li { margin: 0; }
 
-.contact-phone {
-  background: transparent;
-  color: var(--xandria-primary);
-  padding: 0.6rem 0.8rem;
-  border-radius: 6px;
+.site-menu a {
+  font-size: var(--t-sm);
+  font-variation-settings: "wdth" 96, "wght" 500;
+  color: currentColor;
   text-decoration: none;
-  font-weight: 600;
+  padding-block: 0.35em;
+  border-bottom: 2px solid transparent;
+}
+.site-menu a:hover,
+.site-menu a[aria-current="page"] { border-bottom-color: currentColor; }
+
+.site-nav__toggle {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.site-nav__toggle .bar,
+.site-nav__toggle .bar::before,
+.site-nav__toggle .bar::after {
+  display: block;
+  width: 1.15rem;
+  height: 2px;
+  background: currentColor;
+}
+.site-nav__toggle .bar { margin: 0 auto; position: relative; }
+.site-nav__toggle .bar::before,
+.site-nav__toggle .bar::after { content: ""; position: absolute; left: 0; }
+.site-nav__toggle .bar::before { top: -6px; }
+.site-nav__toggle .bar::after  { top:  6px; }
+
+/* Homepage: the nav rides on the ultramarine field until you scroll past it. */
+body.nav-over-hero .site-nav {
+  background: transparent;
+  border-bottom-color: transparent;
+  color: var(--on-ultra);
+}
+body.nav-over-hero .site-nav.is-pinned {
+  background: var(--paper);
+  border-bottom-color: var(--line);
+  color: var(--ultra);
+}
+.site-nav.is-pinned .site-logo__svg { width: 7rem; }
+
+/* --------------------------------------------------------------------------
+   6. Hero — the one loud moment
+   -------------------------------------------------------------------------- */
+
+.hero {
+  background: var(--ultra);
+  color: var(--on-ultra);
+  padding-top: var(--band);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+/* Pull the transparent nav down onto the field on the homepage. */
+body.nav-over-hero .hero { margin-top: -4.5rem; padding-top: 4.5rem; }
+
+/* A plain statement of fact, not a billboard claim — sized as a heading,
+   not a display. The full ultramarine field stays (it's the real brand
+   colour, and ties to the skyline and footer below), but nothing in it
+   is meant to shout. */
+.hero__statement {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-variation-settings: "wdth" 96, "wght" 650;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  max-width: 24ch;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0.75rem;
 }
 
-.contact-phone:hover { 
-  opacity: 0.95; 
+.hero .lede {
+  max-width: 46ch;
+  margin: 0 0 clamp(2rem, 5vw, 3.25rem);
 }
 
-/* ==========================================================================
-   16. RESPONSIVE DESIGN
-   ========================================================================== */
+/* Skyline: one building per property, grouped by municipality.
+   Wide content scrolls inside its own container, never the page body. */
+.skyline {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--on-ultra-line) transparent;
+}
+.skyline svg { display: block; width: 100%; height: auto; min-width: 44rem; }
 
-/* Large Desktop */
-@media screen and (min-width: 60em) {
-  .site-logo {
-    padding-left: 5rem;
-  }
+.skyline__building {
+  fill: none;
+  stroke: var(--on-ultra);
+  stroke-width: 1.75;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+.skyline__base { stroke: var(--on-ultra-quiet); stroke-width: 1; }
+.skyline__place {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-variation-settings: "wdth" 94, "wght" 600;
+  fill: var(--on-ultra);
+}
+.skyline__count {
+  font-family: var(--sans);
+  font-size: 8px;
+  font-variation-settings: "wdth" 94, "wght" 400;
+  fill: var(--on-ultra-quiet);
 }
 
-/* Tablet & Mobile */
-@media (max-width: 900px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  
-  .hero-text-box {
-    padding: 0;
-    text-align: center;
-  }
-  
-  .hero-section { 
-    padding: 3rem 0; 
-  }
-  
-  .services-section { 
-    padding-top: 3.5rem; 
-  }
+.hero__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--on-ultra-line);
+}
+.hero__status p {
+  margin: 0;
+  font-size: var(--t-md);
+  font-variation-settings: "wdth" 96, "wght" 500;
+  max-width: 36ch;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  /* Container Adjustments */
-  .container {
-    padding: 0 1.5rem;
-  }
+/* --------------------------------------------------------------------------
+   7. Register rows — services, and the property portfolio
+   -------------------------------------------------------------------------- */
 
-  .homepage-content {
-    padding: 0 1rem;
-  }
+.reg { border-bottom: 1px solid var(--line); }
 
-  /* Navigation */
-  .site-nav__toggle { 
-    display: flex; 
-  }
+.reg__row {
+  display: grid;
+  gap: 0.35rem 2.5rem;
+  grid-template-columns: 1fr;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.reg__term {
+  font-size: var(--t-base);
+  font-variation-settings: "wdth" 92, "wght" 650;
+}
+.reg__desc { margin: 0; color: var(--slate); max-width: var(--measure); }
+.reg__desc--lead { color: var(--ink); font-size: var(--t-md); }
 
-  .site-logo img,
-  .site-logo__svg { 
-    height: 52px; 
-  }
+/* Property register: a contact sheet with columns. */
+.plist { border-bottom: 1px solid var(--line); }
 
-  /* Typography */
-  .hero-title {
-    font-size: 2rem;
-  }
-  
-  .page-title {
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-  }
+.prow {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 0.2rem 1.25rem;
+  align-items: center;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.prow__thumb {
+  grid-row: span 3;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--line-soft);
+}
+.prow__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.prow__thumb--empty {
+  display: grid;
+  place-items: center;
+  color: var(--slate);
+  font-size: var(--t-xs);
+}
 
-  /* Layouts */
-  .hero-buttons {
+.prow__name {
+  font-size: var(--t-md);
+  font-variation-settings: "wdth" 92, "wght" 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.prow__name a { color: var(--ink); text-decoration: none; }
+.prow__name a:hover { color: var(--ultra); text-decoration: underline; }
+
+/* Verhuurd: shown for portfolio proof, but nothing here is clickable, so it
+   reads as inert rather than as a broken or forgotten link. */
+.prow--gone .prow__name { color: var(--slate); }
+.prow--gone .prow__thumb img { filter: saturate(0.5); opacity: 0.8; }
+
+.prow__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-sm);
+  color: var(--slate);
+}
+.prow__facts li { margin: 0; }
+
+/* .prow sets display:grid, which beats the UA rule for [hidden]. filter.js
+   sets the hidden attribute on non-matching rows, so restate it here or
+   filtering does nothing. */
+.prow[hidden] { display: none; }
+
+/* Status: a short rule in the status colour, then the word. No badge. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--t-xs);
+  font-variation-settings: "wdth" 96, "wght" 600;
+  color: var(--slate);
+}
+.status::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 2px;
+  background: currentColor;
+}
+.status--beschikbaar { color: var(--ultra); }
+.status--binnenkort-beschikbaar { color: var(--brick); }
+.status--verhuurd { color: var(--slate); }
+
+/* Feature block — used only when something is genuinely available. */
+.feature { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+.feature__media {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--line-soft);
+  margin-bottom: 1.1rem;
+}
+.feature__media img { width: 100%; height: 100%; object-fit: cover; }
+.feature__price {
+  font-size: var(--t-lg);
+  font-variation-settings: "wdth" 88, "wght" 650;
+  font-variant-numeric: tabular-nums;
+  margin-block: 0.5rem;
+}
+
+.feature-grid {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+/* --------------------------------------------------------------------------
+   8. Filters (te-huur)
+   -------------------------------------------------------------------------- */
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+
+.filter-btn {
+  font-family: var(--sans);
+  font-size: var(--t-sm);
+  font-variation-settings: "wdth" 96, "wght" 500;
+  padding: 0.55em 0.95em;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--slate);
+  cursor: pointer;
+  transition: color 120ms linear, border-color 120ms linear;
+}
+.filter-btn:hover { color: var(--ink); border-color: var(--slate); }
+.filter-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.empty-note {
+  padding: 2rem 0;
+  color: var(--slate);
+  font-family: var(--serif);
+  font-size: var(--t-md);
+}
+
+/* --------------------------------------------------------------------------
+   9. Listing detail
+   -------------------------------------------------------------------------- */
+
+.listing__head { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
+.listing__title { font-size: var(--t-2xl); margin-bottom: 0.6rem; }
+.listing__where { color: var(--slate); font-size: var(--t-md); margin: 0; }
+
+.listing__layout {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  grid-template-columns: 1fr;
+  padding-top: 2.5rem;
+}
+
+.specs__row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--t-base);
+}
+.specs__key { color: var(--slate); }
+.specs__val { font-variation-settings: "wdth" 100, "wght" 500; }
+
+.aside-block { margin-bottom: 2.5rem; }
+.aside-block__head {
+  font-size: var(--t-base);
+  font-variation-settings: "wdth" 92, "wght" 650;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.price-line {
+  font-size: var(--t-xl);
+  font-variation-settings: "wdth" 84, "wght" 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin-block: 0.75rem 0.25rem;
+}
+.price-line small {
+  font-size: var(--t-base);
+  font-variation-settings: "wdth" 100, "wght" 400;
+  color: var(--slate);
+  letter-spacing: 0;
+}
+
+.map-frame { border: 1px solid var(--line); }
+.map-frame iframe { display: block; border: 0; width: 100%; }
+
+/* Carousel (Flickity). Class names are JS hooks in partials/carousel-scripts.html —
+   renaming them here silently breaks the carousel and the lightbox. */
+.property-image-container { position: relative; background: var(--line-soft); }
+.carousel-cell { width: 100%; }
+.carousel-cell img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; }
+.carousel-nav {
+  position: absolute;
+  inset-inline: 0.75rem;
+  top: 50%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.carousel-nav button {
+  pointer-events: auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--t-md);
+  line-height: 1;
+  cursor: pointer;
+}
+.carousel-nav button:hover { background: var(--ink); color: var(--paper); }
+.flickity-button, .flickity-page-dots { display: none; }
+
+/* --------------------------------------------------------------------------
+   10. Panels
+   -------------------------------------------------------------------------- */
+
+.panel {
+  background: var(--paper-lift);
+  border-top: 2px solid var(--ink);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+.panel--ultra {
+  background: var(--ultra);
+  border-top-color: var(--ultra);
+  color: var(--on-ultra);
+}
+.panel--ultra a:not(.btn) { color: var(--on-ultra); }
+.panel--ultra .checklist li { border-top-color: var(--on-ultra-line); color: var(--on-ultra-quiet); }
+
+.checklist { list-style: none; padding: 0; margin: 0; }
+.panel .checklist { margin-block: 1.5rem; }
+.checklist li {
+  margin: 0;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--slate);
+}
+.checklist li:first-child { border-top: 0; }
+
+/* --------------------------------------------------------------------------
+   11. Forms
+   -------------------------------------------------------------------------- */
+
+.contact-form { max-width: 34rem; font-family: var(--sans); font-size: var(--t-base); }
+.form-row { display: grid; gap: 0 1rem; grid-template-columns: 1fr; }
+.form-group { margin-bottom: 1.25rem; }
+
+.form-group label {
+  display: block;
+  font-size: var(--t-sm);
+  font-variation-settings: "wdth" 96, "wght" 500;
+  color: var(--slate);
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: var(--t-base);
+  color: var(--ink);
+  background: var(--paper-lift);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.7em 0.8em;
+}
+.form-group textarea { min-height: 8rem; resize: vertical; }
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--ultra); }
+
+.req-star { color: var(--brick); margin-left: 0.15em; }
+
+.hp-field { position: absolute; left: -9999px; }
+
+#form-status { font-size: var(--t-sm); margin-top: 0.5rem; }
+#form-status.success { color: var(--ultra); }
+#form-status.error   { color: var(--brick); }
+
+.form-group ::placeholder { color: var(--slate); opacity: 0.75; }
+
+/* --------------------------------------------------------------------------
+   12. Footer — the gable ridge sits on its top edge
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: var(--band);
+}
+
+/* A repeating 23.3° gable: period 64, rise 14. Masked, so the colour is set once. */
+.site-footer__ridge {
+  position: absolute;
+  inset-inline: 0;
+  top: -26px;
+  height: 26px;
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 26 L60 0 L120 26 Z' fill='%23000'/%3E%3C/svg%3E") repeat-x bottom / 120px 26px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 26 L60 0 L120 26 Z' fill='%23000'/%3E%3C/svg%3E") repeat-x bottom / 120px 26px;
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1fr;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.site-footer h2 {
+  font-size: var(--t-base);
+  font-variation-settings: "wdth" 92, "wght" 650;
+  margin-bottom: 1rem;
+}
+.site-footer p { color: #b6b9cb; max-width: 34ch; }
+.site-footer a { color: var(--paper); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+.footer-nav { list-style: none; padding: 0; margin: 0; }
+.footer-nav li { margin-bottom: 0.5rem; }
+
+.site-footer__bottom {
+  border-top: 1px solid #2b3157;
+  padding-block: 1.25rem;
+  font-size: var(--t-xs);
+  color: #8f94ad;
+}
+
+/* --------------------------------------------------------------------------
+   12b. Helpers
+   Deliberately few. If a page needs a fifth spacing value, it probably needs a
+   component instead.
+   -------------------------------------------------------------------------- */
+
+.u-quiet  { color: var(--slate); }
+.plain-list { list-style: none; padding: 0; }
+.plain-list li { margin: 0; border-top: 1px solid var(--line); padding-block: 1rem; }
+.u-mt-s   { margin-top: 0.75rem; }
+.u-mt     { margin-top: 1.25rem; }
+.u-mt-m   { margin-top: 2rem; }
+.u-mt-l   { margin-top: 3rem; }
+.u-short  { max-width: 48ch; }
+.u-measure { max-width: var(--measure); }
+
+.panel__head { margin-bottom: 1rem; }
+.panel--ultra .rail__label { color: inherit; opacity: 0.78; }
+
+.price-line--ask { font-size: var(--t-md); }
+
+/* Double class on purpose: the plain .reg__row picks up two columns inside a
+   min-width media query, and a single-class modifier would lose to it on
+   source order alone. */
+.reg__row.reg__row--single { grid-template-columns: 1fr; }
+
+/* --------------------------------------------------------------------------
+   13. Responsive
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 40rem) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+  .prow { grid-template-columns: 8.5rem minmax(0, 1fr) 9rem; gap: 0.3rem 1.75rem; }
+  .prow__thumb  { grid-column: 1; grid-row: 1 / span 2; }
+  .prow__name   { grid-column: 2; grid-row: 1; }
+  .prow__facts  { grid-column: 2; grid-row: 2; }
+  .prow__status { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+@media (min-width: 56rem) {
+  .rail { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .reg__row { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .listing__layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 55.999rem) {
+  .site-nav__toggle { display: block; }
+  .site-nav__inner { flex-wrap: wrap; }
+  .site-menu {
+    display: none;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    padding-bottom: 1rem;
   }
-  
-  .properties-grid, 
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .listing-summary {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  /* Property Cards Mobile Fixes */
-  .property-card {
-    max-width: 100%;
-    margin: 0 auto;
-  }
-
-  .property-card-wrapper {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .property-header {
-    order: 1;
-    padding: 1rem 1rem 0.5rem;
-  }
-
-  .property-image-container {
-    order: 2;
-    height: 200px;
-  }
-
-  .property-details {
-    order: 3;
-    padding: 1rem;
-    padding-bottom: 3rem;
-  }
-
-  .property-price {
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .property-action {
-    bottom: 1rem;
-    right: 1rem;
-  }
-
-  .property-specs {
-    justify-content: center;
-  }
-
-  /* Single Property Page */
-  .listing-detail {
-    padding: 1rem;
-  }
-
-  .listing-detail h1 {
-    font-size: 2rem;
-  }
-
-  .listing-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .property-image-container {
-    order: 1;
-  }
-
-  .listing-sidebar {
-    order: 2;
-    position: static;
-  }
-
-  .content {
-    order: 3;
-    margin-top: 1.5rem;
-  }
-
-  /* Filter Buttons */
-  .filter-buttons {
-    gap: 0.5rem;
-    padding: 0 1rem;
-  }
-  
-  .filter-btn {
-    font-size: 0.9rem;
-    padding: 0.4rem 1.2rem;
-  }
-
-  /* Carousel Navigation Mobile */
-  .carousel-prev, 
-  .carousel-next {
-    opacity: 1;
-    width: 36px;
-    height: 36px;
-  }
-
-  /* Page Specific */
-  .panden-page h1 {
-    font-size: 2.2rem !important;
-  }
-  
-  .panden-page h2 {
-    font-size: 2rem !important;
-  }
-
-  .contact-banner-inner { 
-    flex-direction: column; 
-    text-align: center; 
-  }
-  
-  .contact-banner-text h3 { 
-    font-size: 1.25rem; 
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
-  }
+  .site-menu.is-open { display: flex; }
+  .site-menu li { width: 100%; border-top: 1px solid currentColor; }
+  .site-menu a { display: block; padding-block: 0.85em; border-bottom: 0; }
+  .specs__row { grid-template-columns: 1fr; gap: 0.1rem; }
 }
 
-/* Small Mobile */
-@media (max-width: 480px) {
-  .listing-detail h1 {
-    font-size: 1.75rem;
-  }
+/* --------------------------------------------------------------------------
+   14. Motion — one orchestrated moment, and nothing else
+   -------------------------------------------------------------------------- */
 
-  .panden-page h1 {
-    font-size: 1.8rem !important;
+@media (prefers-reduced-motion: no-preference) {
+  .skyline__building {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    animation: raise 500ms cubic-bezier(0.33, 0.9, 0.4, 1) both;
   }
-  
-  .panden-page h2 {
-    font-size: 1.6rem !important;
+  @keyframes raise { to { stroke-dashoffset: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }

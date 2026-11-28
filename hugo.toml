@@ -8,7 +8,7 @@ defaultContentLanguage = 'nl'
   site_logo = "/images/logo.svg"
   # Web3Forms access key (public by design). Get one at https://web3forms.com;
   # the key decides which address the messages are sent to. Empty = no form.
-  web3formsAccessKey = ""
+  web3formsAccessKey = "bf04699b-b978-4133-bbb1-f2107d177eb3"
 
 [languages]
   [languages.nl]

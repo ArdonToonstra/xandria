@@ -1,16 +1,11 @@
 <footer class="site-footer">
-  <div class="footer-container">
+  <div class="container">
     <div class="footer-grid">
-      
-      <!-- Company Info -->
       <div class="footer-section">
-        <h3>{{ .Site.Title }}</h3>
-        <p>
-          Uw partner in vastgoedontwikkeling en -beheer in Antwerpen en omgeving.
-        </p>
+        <img class="footer-logo" src="{{ "/images/logo.svg" | relURL }}" alt="{{ site.Title }}" width="150" height="66">
+        <p>Uw partner in vastgoedontwikkeling en -beheer in Antwerpen en omgeving.</p>
       </div>
 
-      <!-- Navigation Links -->
       <div class="footer-section">
         <h4>Navigatie</h4>
         <ul class="footer-nav">
@@ -22,22 +17,13 @@
         </ul>
       </div>
 
-      <!-- Company Details -->
       <div class="footer-section">
         <h4>Bedrijfsgegevens</h4>
-        <div class="company-details">
-          <p><strong>Xandria bv</strong></p>
-          <p>BTW: BE0472.603.004</p>
-        </div>
+        <p><strong>Xandria bv</strong></p>
+        <p>BTW: BE0472.603.004</p>
       </div>
-
     </div>
 
-    <!-- Bottom Bar -->
-    <div class="footer-bottom">
-      <p class="footer-copyright">
-        © {{ now.Format "2006" }} {{ .Site.Title }}. Alle rechten voorbehouden.
-      </p>
-    </div>
+    <p class="footer-bottom">© {{ now.Format "2006" }} {{ site.Title }}. Alle rechten voorbehouden.</p>
   </div>
 </footer>

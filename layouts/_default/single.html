@@ -1,15 +1,13 @@
 {{ define "main" }}
-<article class="flex-l mw8 center ph3 flex-wrap justify-between">
-  <header class="mt4 w-100">
-    <div id="sharing" class="mt3 ananke-socials"></div>
-    <h1 class="f1 athelas mt3 mb1">{{ .Title }}</h1>
-
-  </header>
-  <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-two-thirds-l">
-    {{ .Content }}
-    <ul class="pa0">
-      
-    </ul>
+<section class="page-head">
+  <div class="container container--narrow page-head__center">
+    <h1>{{ .Title }}</h1>
   </div>
-</article>
+</section>
+
+<section class="section section--tight">
+  <div class="container container--narrow prose page-body">
+    {{ .Content }}
+  </div>
+</section>
 {{ end }}

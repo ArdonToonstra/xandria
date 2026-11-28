@@ -10,46 +10,39 @@
   {{ partials.Include "carousel-scripts.html" . }}
 {{ end }}
 
-{{ define "body_classes" }}
-  avenir bg-near-white no-main-bottom-padding
-{{ end }}
-
 {{ define "main" }}
-<div class="hero-section">
-  <div class="container hero-inner">
-    <div class="hero-text-box">
-  <h1 class="hero-title">Welkom bij Xandria</h1>
-      <p class="hero-subtitle">Betrouwbaar vastgoed in eigen beheer</p>
+<section class="page-head hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1>Welkom bij Xandria</h1>
+      <p class="hero__subtitle">Betrouwbaar vastgoed in eigen beheer</p>
       <p>Bij Xandria focussen we op kwalitatieve vastgoedontwikkeling, professioneel beheer en verhuur. Onze expertise ligt in residentiële appartementen en parkeergarages in en rond Antwerpen.</p>
       <p>Als familiebedrijf houden we alles in eigen beheer, zodat u als verkoper of huurder kan rekenen op persoonlijke opvolging, duidelijke communicatie en betrouwbaarheid.</p>
-      <div class="hero-ctas">
-        <a class="btn-cta" href="{{ "/over-ons" | relURL }}">Over ons</a>
-        <a class="btn-cta" href="{{ "/te-huur" | relURL }}">Te huur</a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="{{ "/over-ons" | relURL }}">Over ons</a>
+        <a class="btn btn--outline" href="{{ "/te-huur" | relURL }}">Te huur</a>
       </div>
     </div>
-
-    <div class="hero-image">
-      <img src="{{ "/images/homepage-hero-banner-picture.png" | relURL }}" alt="Xandria vastgoed" />
-    </div>
+    {{ partial "hero-illustration.html" . }}
   </div>
-</div>
+</section>
 
-<section class="services-section">
+<section class="section">
   <div class="container">
-    <h2 class="section-title">DIENSTEN</h2>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">🏗️</div>
+    <h2 class="section-title">Diensten</h2>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="icon-badge">{{ partial "icon.html" "building" }}</div>
         <h3>Vastgoedontwikkeling</h3>
         <p>Xandria koopt appartementen en parkeergarages aan en optimaliseert deze waar nodig.</p>
       </div>
-      <div class="service-card">
-        <div class="service-icon">🏠</div>
+      <div class="feature-card">
+        <div class="icon-badge">{{ partial "icon.html" "key" }}</div>
         <h3>Verhuur</h3>
         <p>Wij focussen ons op de verhuur van appartementen en parkeergarages in en rond Antwerpen.</p>
       </div>
-      <div class="service-card">
-        <div class="service-icon">🔧</div>
+      <div class="feature-card">
+        <div class="icon-badge">{{ partial "icon.html" "tools" }}</div>
         <h3>Vastgoedbeheer</h3>
         <p>Van technisch onderhoud tot financieel beheer: wij houden het volledige vastgoedbeheer in eigen handen en garanderen zo een persoonlijke en kwalitatieve aanpak.</p>
       </div>
@@ -57,38 +50,20 @@
   </div>
 </section>
 
-<section class="featured-properties">
+<section class="section section--alt">
   <div class="container">
-    <h2 class="section-title">BESCHIKBARE PANDEN</h2>
-    <div class="properties-grid">
-      {{- $teHuurPages := where .Site.Pages "Section" "te-huur" -}}
-      {{- $allPages := where $teHuurPages "Kind" "page" -}}
-      {{- $available := where $allPages "Params.status" "Beschikbaar" -}}
-      {{- $shuffledAvailable := shuffle $available -}}
-      {{- $selected := slice -}}
-      {{- range $i, $p := $shuffledAvailable }}
-        {{- if lt (len $selected) 3 }}
-          {{- $selected = $selected | append $p -}}
-        {{- end -}}
-      {{- end -}}
-      {{- if lt (len $selected) 3 }}
-        {{- $remaining := where $allPages "Params.status" "ne" "Beschikbaar" -}}
-        {{- $shuffledRemaining := shuffle $remaining -}}
-        {{- range $i, $p := $shuffledRemaining }}
-          {{- if lt (len $selected) 3 }}
-            {{- $selected = $selected | append $p -}}
-          {{- end -}}
-        {{- end -}}
-      {{- end -}}
-      {{- range $selected }}
+    <h2 class="section-title">Te huur</h2>
+    <div class="grid-3">
+      {{- $listings := where (where site.RegularPages "Section" "te-huur") "Kind" "page" -}}
+      {{- $available := where $listings "Params.status" "Beschikbaar" -}}
+      {{- $others := where $listings "Params.status" "ne" "Beschikbaar" -}}
+      {{- range first 3 ((shuffle $available) | append (shuffle $others)) }}
         {{ partial "property-card.html" . }}
-      {{ end }}
+      {{- end }}
     </div>
-    
-    <div class="view-all-section">
-      <a href="{{ "/te-huur" | relURL }}" class="btn-secondary btn-large">Bekijk Alle Appartementen</a>
+    <div class="section-actions">
+      <a href="{{ "/te-huur" | relURL }}" class="btn btn--outline">Bekijk alles</a>
     </div>
   </div>
 </section>
-
 {{ end }}

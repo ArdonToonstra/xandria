@@ -57,10 +57,11 @@
   </head>
 
   {{- $environment := hugo.Environment | compare.Default "production" -}}
-  <body class="ma0 {{ block "body_classes" . }}{{ $.Param "body_classes"  | compare.Default "avenir bg-near-white"}}{{ end }} {{ $environment }}">
+  <body class="{{ $environment }}">
+    {{ partials.IncludeCached "icons.html" . }}
 
     {{ block "header" . }}{{ partials.Include "site-header.html" .}}{{ end }}
-    <main class="pb7" role="main">
+    <main role="main">
       {{ block "main" . }}{{ end }}
     </main>
     {{ block "footer" . }}{{ partials.Include "site-footer.html" . }}{{ end }}

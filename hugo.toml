@@ -3,6 +3,8 @@ title = 'Xandria'
 theme = 'ananke'
 
 defaultContentLanguage = 'nl'
+# No tags/categories on this site; skip their (unstyled) list pages.
+disableKinds = ['taxonomy', 'term']
 
 [params]
   site_logo = "/images/logo.svg"

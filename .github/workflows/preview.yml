@@ -1,0 +1,44 @@
+name: PR preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Shared with deploy.yml: both push to the gh-pages branch.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    # Forks can't write to gh-pages; only preview branches from this repo.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: peaceiris/actions-hugo@v3
+        if: github.event.action != 'closed'
+        with:
+          hugo-version: '0.150.0'
+          extended: true
+
+      # Preview lives under /pr-preview/pr-N/: build for "/" and make every
+      # link page-relative, so /images/... and /contact stay inside the preview.
+      - if: github.event.action != 'closed'
+        env:
+          HUGO_RELATIVEURLS: 'true'
+        run: hugo --minify --baseURL "/"
+
+      # Publishes to gh-pages/pr-preview/pr-N, comments the link on the PR,
+      # and removes the preview when the PR is closed or merged.
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: public
+          pages-base-url: xandria.be

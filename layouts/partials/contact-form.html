@@ -1,24 +1,12 @@
 {{/* contact-form.html
-   Minimal partial that only supports an Apps Script web app URL. Provide the
-   URL via shortcode param `script` or `Site.Params.contactScriptURL` in
-   `hugo.toml`. Optional: set `params.contactFormSecret` to include a hidden
-   `secret` field. */}}
+   Posts to Web3Forms (https://web3forms.com), which emails the submission.
+   Set `params.web3formsAccessKey` in hugo.toml; empty key renders nothing. */}}
 
-{{ $ctx := . }}
-{{ $script := "" }}
-{{/* prefer explicit non-empty script from context; otherwise fall back to site param */}}
-{{ if and (isset $ctx "script") (ne (index $ctx "script") "") }}
-  {{ $script = index $ctx "script" }}
-{{ else if and (isset $ctx "Site") (index $ctx "Site").Params.contactScriptURL }}
-  {{ $script = (index $ctx "Site").Params.contactScriptURL }}
-{{ else if .Site.Params.contactScriptURL }}
-  {{ $script = .Site.Params.contactScriptURL }}
-{{ end }}
-
-{{ if not $script }}
-  <!-- contact form not configured: render nothing -->
-{{ else }}
-  <form id="contact-form" class="contact-form" data-script-url="{{ $script }}">
+{{ with site.Params.web3formsAccessKey }}
+  <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{{ . }}">
+    <input type="hidden" name="subject" value="Nieuw bericht via xandria.be">
+    <input type="hidden" name="from_name" value="Xandria website">
     {{/* Honeypot field - hidden from humans, bots will fill it */}}
     <div class="form-group hp-field" aria-hidden="true">
       <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
@@ -53,11 +41,6 @@
       <label for="bericht">Bericht<span class="req-star">*</span></label>
     </div>
 
-    {{/* Read secret from environment variable to avoid checking it into git */}}
-    {{ with getenv "CONTACT_FORM_SECRET" }}
-      <input type="hidden" name="secret" value="{{ . }}">
-    {{ end }}
-
     <div class="form-group">
       <button type="submit" class="btn-cta">Verstuur</button>
     </div>
@@ -65,5 +48,5 @@
     <div id="form-status" aria-live="polite"></div>
   </form>
 
-  <script src="/js/contact-form.js" defer></script>
+  <script src="{{ "js/contact-form.js" | relURL }}" defer></script>
 {{ end }}

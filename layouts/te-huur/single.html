@@ -1,7 +1,7 @@
 {{ define "main" }}
 <section class="page-head page-head--compact">
   <div class="container">
-    <a class="back-link" href="{{ "/te-huur" | relURL }}">{{ partial "icon.html" "arrow-left" }}Terug naar Overzicht</a>
+    <a class="back-link" href="{{ "/te-huur" | relURL }}">{{ partial "icon.html" "arrow-left" }}Terug naar overzicht</a>
     <h1>{{ .Title }}</h1>
   </div>
 </section>
@@ -38,7 +38,7 @@
         {{ with .Params.vaste_kosten }}<p class="sidebar-meta"><strong>Vaste kosten:</strong> €{{ . }}/maand</p>{{ end }}
         {{ with .Params.beschikbaar_vanaf }}<p class="sidebar-meta"><strong>Beschikbaar vanaf:</strong> {{ . | time.Format ":date_long" }}</p>{{ end }}
         {{ partial "property-specs.html" . }}
-        <a href="{{ "/contact" | relURL }}" class="btn btn--primary btn--block">Contact Opnemen</a>
+        <a href="{{ "/contact" | relURL }}" class="btn btn--primary btn--block">Contact opnemen</a>
       </div>
 
       {{- $keys := slice "epc" "staat" "beglazing" "verwarming" "water" "mobiscore" "keuken" "badkamer" "parkeerplaats" "lift" "verdieping" "huisdieren" -}}

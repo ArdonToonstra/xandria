@@ -1,12 +1,14 @@
 ---
-title: Lichtrijk appartement & grote duplex te Mortsel
+title: Lichtrijk appartement en grote duplex in Mortsel
+aliases:
+  - /te-huur/lichtrijk-en-ruim-appartement/
 status: Verhuurd
 property_type: Appartement
 price: 900
 address: Damhertenlaan 7, 2640 Mortsel
 surface: 100
 bedrooms: 2
-gemeente: Edegem
+gemeente: Mortsel
 balcony: true
 images:
   - /images/whatsapp-image-2026-03-07-at-11.51.12.jpeg
@@ -43,11 +45,11 @@ Mobiscore 9,1/10
 
 ## Indeling
 
-Bij het betreden van het appartement kom je binnen in een inkomhal. Van daaruit wandel je door naar de ruime leefruimte, die dankzij grote raampartijen baadt in het natuurlijke licht. Aan de voorzijde van het appartement vind je het eerste terras, bereikbaar via de keuken – een ideale plek om te genieten van de ochtendzon.
+Bij het betreden van het appartement komt u binnen in een inkomhal. Van daaruit wandelt u door naar de ruime leefruimte, die dankzij grote raampartijen baadt in het natuurlijke licht. Aan de voorzijde van het appartement vindt u het eerste terras, bereikbaar via de keuken – een ideale plek om te genieten van de ochtendzon.
 
 De twee volwaardige slaapkamers bevinden zich aan de rustige achterzijde van het gebouw en geven uit op het tweede terras, dat uitzicht biedt op een groen. Verder is er een functionele badkamer met ligbad, een dubbele lavabo en aansluitingen voor wasmachine en droogkast. Het toilet bevindt zich apart, wat extra comfort biedt voor bewoners en gasten.
 
-Dankzij de terrassen aan beide zijden van het appartement geniet je de hele dag door van buitenruimte, zonlicht en ventilatie.
+Dankzij de terrassen aan beide zijden van het appartement geniet u de hele dag door van buitenruimte, zonlicht en ventilatie.
 
 ## Voorzieningen
 
@@ -61,4 +63,4 @@ Per direct beschikbaar.
 
 ## Interesse? 
 
-Heb je interesse of wil je een kijkje komen nemen? Neem gerust contact op.
+Heeft u interesse of wilt u een kijkje komen nemen? Neem gerust contact op.

@@ -1,5 +1,7 @@
 ---
 title: 5 veilige private garageboxen in Edegem
+aliases:
+  - /te-huur/garagebox/
 status: Verhuurd
 property_type: Garage
 price: 130
@@ -11,11 +13,11 @@ images:
   - /images/whatsapp-image-2025-09-16-at-19.09.57-2-.jpeg
   - /images/whatsapp-image-2025-09-16-at-19.09.57-1-.jpeg
 ---
-Op zoek naar een veilige en droge plek voor je auto, motor, inboedel of bedrijfsvoorraad? Deze uitstekend onderhouden garagebox aan de Grijpegemplein 16, Edegem is per direct beschikbaar.
+Op zoek naar een veilige en droge plek voor uw auto, motor, inboedel of bedrijfsvoorraad? Deze uitstekend onderhouden garagebox aan de Grijpegemplein 16, Edegem is per direct beschikbaar.
 
 ## Locatie
 
-De garagebox bevindt zich aan het **Grijpegemplein**, op wandelafstand van het **centrum van Edegem**. Je geniet van een **centrale maar rustige ligging**, met snelle toegang tot omliggende wijken en belangrijke verbindingswegen.
+De garagebox bevindt zich aan het **Grijpegemplein**, op wandelafstand van het **centrum van Edegem**. U geniet van een **centrale maar rustige ligging**, met snelle toegang tot omliggende wijken en belangrijke verbindingswegen.
 
 ## Indeling
 
@@ -36,4 +38,4 @@ De garagebox is geschikt voor:
 * Gemakkelijk bereikbaar, zowel met de wagen als met de fiets
 * 24/7 toegang
 
-Heb je interesse of wil je een kijkje komen nemen? Neem gerust contact op.
+Heeft u interesse of wilt u een kijkje komen nemen? Neem gerust contact op.

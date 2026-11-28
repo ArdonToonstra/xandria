@@ -1,5 +1,7 @@
 ---
-title: 5 grote 3 slaapkamer appartementen in Buizegem
+title: 5 grote appartementen met 3 slaapkamers in Edegem
+aliases:
+  - /te-huur/3-slaapkamer-appartement/
 status: Verhuurd
 property_type: Appartement
 price: ""
@@ -32,4 +34,4 @@ Per direct beschikbaar.
 
 ## Interesse?
 
-Heb je interesse of wil je een kijkje komen nemen? Neem gerust contact op via [het contactformulier](<>).
+Heeft u interesse of wilt u een kijkje komen nemen? Neem gerust contact op via [het contactformulier](/contact/).

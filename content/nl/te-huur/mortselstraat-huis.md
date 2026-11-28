@@ -1,5 +1,7 @@
 ---
-title: Groot huis met 3 slaapkamer in Edegem centrum
+title: Groot huis met 3 slaapkamers in het centrum van Edegem
+aliases:
+  - /te-huur/groot-huis-met-3-slaapkamer-in-edegem-centrum/
 status: Verhuurd
 property_type: Huis
 address: Mortselstraat

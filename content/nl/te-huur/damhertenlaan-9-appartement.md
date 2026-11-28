@@ -1,5 +1,7 @@
 ---
-title: "Ruim 1 slaapkamer appartement met tuintje "
+title: Ruim appartement met 1 slaapkamer en tuintje in Mortsel
+aliases:
+  - /te-huur/ruim-1-slaapkamer-appartement-met-tuintje/
 status: Verhuurd
 property_type: Appartement
 address: Damhertenlaan 9

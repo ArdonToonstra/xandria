@@ -1,5 +1,7 @@
 ---
-title: Groot magazijn & kantoren in Berlaar
+title: Groot magazijn met kantoren in Berlaar
+aliases:
+  - /te-huur/groot-magazijn-kantoren-in-berlaar/
 status: Verhuurd
 property_type: Kantoor
 address: Berlaar

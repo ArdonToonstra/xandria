@@ -1,5 +1,7 @@
 ---
-title: "5 mooie appartementen op toplocatie! "
+title: 5 mooie appartementen op toplocatie in Deurne
+aliases:
+  - /te-huur/groot-appartement-op-toplocatie/
 status: Verhuurd
 property_type: Appartement
 price: 900
@@ -32,7 +34,7 @@ Mobiscore 8/10
 
 ## Indeling
 
-Bij het betreden van het appartement kom je binnen in een inkomhal. Van daaruit wandel je door naar de ruime leefruimte.
+Bij het betreden van het appartement komt u binnen in een inkomhal. Van daaruit wandelt u door naar de ruime leefruimte.
 
 De twee volwaardige slaapkamers bevinden zich aan de rustige achterzijde van het gebouw en geven uit op een klein terras, dat uitzicht biedt op de tuinen. Verder is er een functionele badkamer met douche, lavabo en een apart toilet.
 
@@ -47,4 +49,4 @@ Per direct beschikbaar.
 
 ## Interesse?
 
-Heb je interesse of wil je een kijkje komen nemen? Neem gerust contact op via [het contactformulier](https://xandria-bv.web.app/contact/).
+Heeft u interesse of wilt u een kijkje komen nemen? Neem gerust contact op via [het contactformulier](/contact/).

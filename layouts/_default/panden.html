@@ -45,7 +45,7 @@
   <div class="container container--narrow">
     <h2>{{ .Params.cta_title | default "Heeft u een geschikt pand?" }}</h2>
     {{ with .Params.cta_text }}<p>{{ . | markdownify }}</p>{{ end }}
-    <a href="{{ "/contact" | relURL }}" class="btn btn--light">Contact Opnemen</a>
+    <a href="{{ "/contact" | relURL }}" class="btn btn--primary">Contact Opnemen</a>
   </div>
 </section>
 {{ end }}

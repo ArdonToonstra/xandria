@@ -10,6 +10,17 @@ hero_subtitle: "Een familiebedrijf in vastgoed met focus op transparantie en zor
 hero_text: "Xandria is een familiebedrijf gespecialiseerd in de aankoop, optimalisatie en het verhuren van appartementen en kleine appartementsblokken in Antwerpen en omgeving."
 about_title: "Wie we zijn"
 about_text: "Ons team bestaat uit enkele familieleden die hun ervaring uit verschillende sectoren, zoals IT en bouw, samenbrengen in vastgoed. Die combinatie van expertise en talent maakt ons tot een sterk en veelzijdig team dat elke uitdaging professioneel aanpakt."
+# Key facts next to "Wie we zijn". icon: one of the names in layouts/partials/icons.html
+about_facts:
+  - icon: "people"
+    title: "Familiebedrijf"
+    text: "Enkele familieleden met ervaring uit IT en bouw"
+  - icon: "pin"
+    title: "Antwerpen en omgeving"
+    text: "Appartementen en garages"
+  - icon: "key"
+    title: "Alles in eigen beheer"
+    text: "Persoonlijke opvolging en duidelijke communicatie"
 vision_title: "Onze visie"  
 vision_intro: "Wij geloven in een zorgvuldige aanpak waarbij zowel bewoners als investeerders centraal staan."
 vision_subtitle: "Onze kernwaarden:"

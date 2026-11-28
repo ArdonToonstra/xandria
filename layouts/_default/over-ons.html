@@ -21,21 +21,27 @@
       <h2>{{ .Params.about_title | default "Wie we zijn" }}</h2>
       {{ with .Params.about_text }}<p class="prose">{{ . }}</p>{{ end }}
     </div>
-    <img class="split__image" src="{{ "/images/overonspage-hero-banner-picture.jpg" | relURL }}" alt="{{ .Params.about_title }}" loading="lazy">
+    {{ with .Params.about_facts }}
+    <ul class="facts">
+      {{ range . }}
+      <li>
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <span><strong>{{ .title }}</strong>{{ .text }}</span>
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
   </div>
 </section>
 
 <section class="section section--alt">
   <div class="container">
     <h2 class="section-title">{{ .Params.vision_title | default "Onze visie" }}</h2>
-    <div class="section-intro">
-      {{ with .Params.vision_intro }}<p>{{ . }}</p>{{ end }}
-      {{ with .Params.vision_subtitle }}<p><strong>{{ . }}</strong></p>{{ end }}
-    </div>
+    <p class="section-intro">{{ .Params.vision_intro }} {{ .Params.vision_subtitle }}</p>
     {{- $valueIcons := dict "Transparantie" "eye" "Respect" "people" "Zorgvuldigheid" "shield" }}
     <div class="grid-3">
       {{ range .Params.vision_values }}
-      <div class="feature-card feature-card--center">
+      <div class="feature-card">
         <div class="icon-badge">{{ partial "icon.html" (index $valueIcons .title | default "check") }}</div>
         <h3>{{ .title }}</h3>
         <p>{{ .description }}</p>
@@ -49,7 +55,7 @@
   <div class="container container--narrow">
     <h2>{{ .Params.cta_title | default "Contact" }}</h2>
     {{ with .Params.cta_text }}<p>{{ . }}</p>{{ end }}
-    <a href="{{ .Params.cta_button_link | default "/contact" | relURL }}" class="btn btn--light">{{ .Params.cta_button_text | default "Neem contact op" }}</a>
+    <a href="{{ .Params.cta_button_link | default "/contact" | relURL }}" class="btn btn--primary">{{ .Params.cta_button_text | default "Neem contact op" }}</a>
   </div>
 </section>
 {{ end }}

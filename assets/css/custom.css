@@ -46,7 +46,6 @@ p { margin: 0 0 1em; }
 .btn--primary { background: var(--blue); color: var(--white); }
 .btn--outline { background: transparent; color: var(--blue); }
 .btn--outline:hover { background: var(--blue); color: var(--white); }
-.btn--light { background: var(--white); border-color: var(--white); color: var(--blue); }
 .btn--small { font-size: 13px; padding: 8px 18px; }
 .btn--block { display: block; width: 100%; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -142,7 +141,14 @@ p { margin: 0 0 1em; }
 .feature-card:hover { border-color: var(--light-blue); box-shadow: var(--shadow); transform: translateY(-2px); }
 .feature-card .icon-badge { margin-bottom: 20px; }
 .feature-card p { color: #444; font-size: 15px; margin: 0; }
-.feature-card--center { text-align: center; }
+
+/* Over ons: key facts next to "Wie we zijn" */
+.facts { list-style: none; margin: 0; padding: 12px 28px; background: var(--tint); border-radius: var(--radius); }
+.facts li { display: flex; align-items: center; gap: 16px; padding: 18px 0; }
+.facts li + li { border-top: 1px solid #d9e4fb; }
+.facts .icon-badge { background: var(--white); }
+.facts strong { display: block; font-size: 1.05rem; color: var(--black); }
+.facts li > span:last-child { color: #444; font-size: .95rem; }
 
 /* Panden gezocht */
 .type-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
@@ -155,9 +161,8 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) { .check-grid { grid-template-columns: 1fr; } }
 
 /* Call-to-action band */
-.cta-band { background: var(--blue); color: var(--white); text-align: center; padding: 72px 0; }
-.cta-band h2 { color: var(--white); }
-.cta-band p { opacity: .92; max-width: 640px; margin: 0 auto 28px; }
+.cta-band { background: var(--tint); text-align: center; padding: 72px 0; }
+.cta-band p { max-width: 640px; margin: 0 auto 28px; }
 
 /* ---------- Property cards ---------- */
 .property-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: box-shadow .2s, transform .2s; }

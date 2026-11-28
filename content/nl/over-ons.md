@@ -15,7 +15,7 @@ vision_intro: "Wij geloven in een zorgvuldige aanpak waarbij zowel bewoners als 
 vision_subtitle: "Onze kernwaarden:"
 vision_values:
   - title: "Transparantie"
-    description: "Duidelijke communicatie in elke stap blijft ons oog voor bewoners en leefomgeving met aandacht voor"
+    description: "Duidelijke communicatie in elke stap, met oog voor bewoners en leefomgeving"
   - title: "Respect"
     description: "Wederzijds respect en zorgvuldige opvolging van elk project"
   - title: "Zorgvuldigheid"

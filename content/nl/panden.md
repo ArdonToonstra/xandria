@@ -8,7 +8,7 @@ layout: panden
 intro_text: "Xandria is steeds op zoek naar nieuwe panden om ons vastgoedportfolio verder uit te breiden. Als familiebedrijf investeren wij in kwalitatieve appartementen en gebouwen in en rond Antwerpen. Wij staan open voor samenwerking met eigenaars die hun pand willen verkopen en hechten daarbij veel waarde aan transparantie en een correcte afhandeling."
 looking_for_title: "Welke panden zoeken wij?"
 property_types:
-  - "Kleine appartementsgebouwen met minimaal 3 tot maximaal 5 appartementen, te koop van één eigenaar."
+  - "Kleinschalige appartementsgebouwen met minimaal 3 tot maximaal 5 appartementen, te koop van één eigenaar."
   - "Bouwgrond waarop meerdere bouwlagen mogelijk is."
   - "Gebouwen met renovatie- of herbestemmingspotentieel."
 criteria_title: "Waar letten wij op?"

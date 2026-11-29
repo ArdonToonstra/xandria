@@ -122,6 +122,8 @@ p { margin: 0 0 1em; }
 .section--tight { padding: 48px 0 80px; }
 .section-title { text-align: center; margin-bottom: 40px; }
 .section-intro { text-align: center; color: var(--muted); max-width: 680px; margin: -16px auto 40px; }
+.empty-state { max-width: 680px; margin: 0 auto 40px; padding: 32px 28px; text-align: center; background: var(--white); border: 1px solid var(--tint-line); border-radius: var(--radius); }
+.empty-state p { margin: 0 0 20px; }
 .section-actions { text-align: center; margin-top: 44px; }
 @media (max-width: 768px) {
   .section { padding: 56px 0; }

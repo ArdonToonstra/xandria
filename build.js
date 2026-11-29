@@ -82,7 +82,7 @@ render('/te-huur/', t.listingIndex(listings));
 // Home: 3 random listings, available ones first.
 const available = listings.filter((p) => p.status === 'Beschikbaar');
 const others = listings.filter((p) => p.status !== 'Beschikbaar');
-render('/', t.home([...shuffle(available), ...shuffle(others)].slice(0, 3)), {
+render('/', t.home([...shuffle(available), ...shuffle(others)].slice(0, 3), listings), {
   head: t.carouselScripts,
   fullTitle: 'Vastgoedontwikkeling, vastgoedbeheer, vastgoed verhuur | Xandria',
   description: 'Xandria is een familiebedrijf uit Antwerpen, gespecialiseerd in vastgoedontwikkeling, beheer en verhuur. Wij verhuren residentiële appartementen en parkeergarages, volledig in eigen beheer.',

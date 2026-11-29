@@ -36,6 +36,7 @@ export function layout({ title, fullTitle, description = '', path, ogType = 'web
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/custom.css">
+  <script defer src="https://umami.donit.be/script.js" data-website-id="db8988a1-3e5a-4a7e-a31e-788e6ce630af" data-domains="xandria.be"></script>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -149,7 +150,13 @@ export const carouselScripts = `<link rel="stylesheet" href="https://unpkg.com/f
 
 // ---------- Pages ----------
 
-export function home(cards) {
+// Shown on the homepage and the overview when every listing is rented.
+const noneAvailable = (listings) => listings.some((p) => p.status !== 'Verhuurd') ? '' : `<div class="empty-state">
+      <p>Op dit moment zijn al onze panden verhuurd. Wilt u als eerste weten wanneer er iets vrijkomt? Neem contact met ons op en laat uw e-mailadres achter, dan laten we het u weten.</p>
+      <a class="btn btn--primary" href="/contact">Contact opnemen</a>
+    </div>`;
+
+export function home(cards, listings) {
   return `<section class="page-head hero">
   <div class="container hero__inner">
     <div class="hero__text">
@@ -192,6 +199,7 @@ export function home(cards) {
 <section class="section section--alt">
   <div class="container">
     <h2 class="section-title">Te huur</h2>
+    ${noneAvailable(listings)}
     <div class="grid-3">
       ${cards.map(propertyCard).join('\n')}
     </div>
@@ -333,8 +341,11 @@ export function listingIndex(listings) {
 </section>
 
 <section class="section">
-  <div class="container grid-3">
+  <div class="container">
+    ${noneAvailable(listings)}
+    <div class="grid-3">
     ${listings.map(propertyCard).join('\n')}
+    </div>
   </div>
 </section>
 ${carouselScripts}

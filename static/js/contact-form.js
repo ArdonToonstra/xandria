@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!form) return;
 
   var statusDiv = document.getElementById('form-status');
-  var scriptURL = form.getAttribute('data-script-url');
+  var endpoint = form.action;
   var formLoadTime = Date.now();
 
   // Set timestamp when form loads
@@ -14,12 +14,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!scriptURL) {
-      statusDiv.textContent = 'Contactformulier is niet geconfigureerd.';
-      statusDiv.className = 'error';
-      return;
-    }
-
     // Honeypot check - if filled, silently "succeed" (don't alert bots)
     var honeypot = form.querySelector('input[name="website"]');
     if (honeypot && honeypot.value) {
@@ -40,15 +34,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     var formData = new FormData(form);
-    // Remove honeypot from submission
+    // Spam-check fields are client-side only; keep them out of the email
     formData.delete('website');
+    formData.delete('_timestamp');
     statusDiv.textContent = 'Bezig met versturen...';
     statusDiv.className = 'sending';
 
-    fetch(scriptURL, { method: 'POST', body: formData })
+    fetch(endpoint, { method: 'POST', body: formData, headers: { Accept: 'application/json' } })
       .then(function (response) { return response.json(); })
       .then(function (data) {
-        if (data && data.result === 'success') {
+        if (data && data.success) {
           statusDiv.textContent = 'Bedankt! Je bericht is succesvol ontvangen.';
           statusDiv.className = 'success';
           form.reset();

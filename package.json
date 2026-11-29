@@ -1,0 +1,13 @@
+{
+  "name": "xandria",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node build.js && npx --yes serve public"
+  },
+  "dependencies": {
+    "js-yaml": "^5.5.0",
+    "marked": "^18.3.0"
+  }
+}

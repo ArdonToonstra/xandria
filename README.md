@@ -1,63 +1,48 @@
-# Xandria — Static Site (Hugo)
+# Xandria — Static Site
 
-Xandria is a small multilingual static site built with Hugo (Ananke theme) used to list rental apartments and related services.
+Website of Xandria (rental listings and services), Dutch only. Markdown content + one small Node build script, no framework.
 
-## Quick Overview
-- Framework: Hugo (GoHugo)
-- Theme: Ananke (vendored copy in `themes/ananke`)
 - Hosting: GitHub Pages, custom domain `xandria.be` (`static/CNAME`)
-- Default language: Dutch (`nl`) — content in `content/nl`; English translations in `content/en`
+- Build: `node build.js` writes the site to `public/` (generated, never edit, not in Git)
 
-## Run locally
-1. Make sure Hugo Extended is installed.
-2. From the repository root run:
+## Where things are
+| What | Where |
+|------|-------|
+| Listings (te huur) | `content/te-huur/<slug>.md`, page at `/te-huur/<slug>/` |
+| Contact, Over ons, Panden gezocht | `content/contact.md`, `content/over-ons.md`, `content/panden.md` |
+| All HTML (header, footer, homepage, page layouts, icons) | `templates.js` |
+| Build logic (which file becomes which page) | `build.js` |
+| Styling | `static/css/custom.css` |
+| Images, JS, favicon, CNAME | `static/` (copied as-is) |
 
-```powershell
-hugo server
-```
+## Adding or changing a listing
+Copy an existing file in `content/te-huur/` and change the front matter:
+- `title`, `status` (`Beschikbaar`, `Binnenkort beschikbaar` or `Verhuurd`), `images` (list of `/images/...`)
+- Optional: `price`, `vaste_kosten`, `beschikbaar_vanaf` (date), `property_type` (`Appartement`, `Huis`, `Kantoor`, `Garage`), `surface`, `bedrooms`, `gemeente`, `address` (shows a map), `garden`, `balcony`, and the "Kenmerken": `epc`, `staat`, `beglazing`, `verwarming`, `water`, `mobiscore`, `keuken`, `badkamer`, `parkeerplaats`, `lift`, `verdieping`, `huisdieren`
+- `aliases`: old URLs that should redirect to this listing
+- `draft: true` leaves it out of the site
 
-Open `http://localhost:1313` (or the port printed by Hugo).
-
-## Important project structure
-- `hugo.toml` — site configuration
-- `content/` — content (language subfolders `nl`, `en`)
-- `layouts/` — project-specific template overrides and partials
-- `assets/css/custom.css` — custom styling
-- `layouts/partials/site-footer.html` — project footer
-- `layouts/partials/carousel-scripts.html` — Flickity + initialization
-
-## Recent Refactors & Notes
-- The `aanbod` section was renamed to `te-huur` to better reflect the site's URLs and content. When creating or migrating content, place listing pages under `content/nl/te-huur/<slug>/index.md`.
-- Homepage (`layouts/index.html`) now displays up to 3 listings. It selects randomly from listings with `status = "Beschikbaar"` first, then fills from other listings if fewer than 3 are available.
-- Carousel behavior is handled via Flickity; initialization code lives in `layouts/partials/carousel-scripts.html`. Custom nav buttons are used in the template — avoid double initialization.
-- Footer is implemented as a partial with maintainable CSS rules in `assets/css/custom.css`.
-
-## Adding a Listing
-Create a new listing markdown file under `content/nl/te-huur/<slug>/index.md` with front matter similar to existing listings (see `content/nl/te-huur/tweede-appartement.md`). Required fields used in templates:
-- `title`, `status` (e.g., `Beschikbaar`), `price`, `images` (array)
-- Optional: `surface`, `bedrooms`, `garden`, `balcony`, , `address`, etc.
+Rented (`Verhuurd`) listings show on the overview without price, link or carousel. The homepage shows 3 random listings, available ones first.
 
 ## Editing & deploying
-Edit the files in this repo (locally or on github.com) and open a pull request:
+Edit the files in this repo (on github.com, with an AI assistant, or locally) and open a pull request:
 1. Every PR gets a preview at `https://xandria.be/pr-preview/pr-<number>/`; the link is posted as a PR comment (`.github/workflows/preview.yml`).
 2. Merging to `main` builds and publishes the live site (`.github/workflows/deploy.yml`). The preview is removed automatically.
 
 Both workflows push the built site to the `gh-pages` branch, which GitHub Pages serves. Never edit that branch by hand.
 
-## Contact Form
-- Implemented in `layouts/partials/contact-form.html`, embedded with the `{{< contact-form >}}` shortcode, submitted via `static/js/contact-form.js`.
-- Submissions go to [Web3Forms](https://web3forms.com), which emails them. The access key is set in `hugo.toml` under `params.web3formsAccessKey`; it is public by design, and the key determines the receiving address. To change the address, create a new key.
+## Run locally (optional)
+Needs Node 22+.
+```sh
+npm install
+npm run serve     # builds and serves public/ on http://localhost:3000
+```
+
+## Contact form
+- HTML in `templates.js` (`contactForm`), placed where `content/contact.md` says `<!-- contact-form -->`; submitted via `static/js/contact-form.js`.
+- Submissions go to [Web3Forms](https://web3forms.com), which emails them. The access key is `web3formsAccessKey` at the top of `templates.js`; it is public by design, and the key determines the receiving address. To change the address, create a new key.
 - Spam protection: hidden honeypot field + minimum 3-second fill time.
 
-## Styling
-- Keep site-specific styles in `assets/css/custom.css`. If you need to override theme styles, add specific selectors here.
-
-## If Something Breaks
-- Check the site builds locally with `hugo server` from ``.
-- Check `layouts/partials/carousel-scripts.html` if carousels misbehave — double initialization or missing scripts are common causes.
-- The `public/` folder contains generated output — do not manually edit it; let the build pipeline generate it.
-
-## Want changes?
-- To change the number of homepage listings, modify the selection limit in `layouts/index.html` (currently set to 3).
-- To change the `/te-huur` slug back to `aanbod`, rename the folder and update templates accordingly.
-
+## If something breaks
+- Run `node build.js`; it stops with an error on a broken front matter block.
+- Carousels and the photo lightbox live in `static/js/carousel.js` (Flickity).

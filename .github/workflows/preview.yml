@@ -23,18 +23,17 @@ jobs:
         with:
           lfs: true
 
-      - uses: peaceiris/actions-hugo@v3
+      - uses: actions/setup-node@v4
         if: github.event.action != 'closed'
         with:
-          hugo-version: '0.150.0'
-          extended: true
+          node-version: 22
 
-      # Preview lives under /pr-preview/pr-N/: build for "/" and make every
-      # link page-relative, so /images/... and /contact stay inside the preview.
+      # Preview lives under /pr-preview/pr-N/: BASE prefixes every root link
+      # (/images/..., /contact) so they stay inside the preview.
       - if: github.event.action != 'closed'
         env:
-          HUGO_RELATIVEURLS: 'true'
-        run: hugo --minify --baseURL "/"
+          BASE: /pr-preview/pr-${{ github.event.pull_request.number }}/
+        run: npm ci && node build.js
 
       # Publishes to gh-pages/pr-preview/pr-N, comments the link on the PR,
       # and removes the preview when the PR is closed or merged.

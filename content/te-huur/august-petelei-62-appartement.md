@@ -11,7 +11,7 @@ bedrooms: 2
 gemeente: Deurne
 garden: true
 images:
-  - /images/whatsapp-image-2025-10-01-at-16.27.36.jpeg
+  - /images/august-petelei-62-appartement-1.jpg
 vaste_kosten: 60
 epc: B
 beglazing: Dubbel

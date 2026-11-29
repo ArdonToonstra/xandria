@@ -11,16 +11,16 @@ bedrooms: 2
 gemeente: Mortsel
 balcony: true
 images:
-  - /images/whatsapp-image-2026-03-07-at-11.51.12.jpeg
-  - /images/whatsapp-image-2025-10-13-at-12.17.01.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36-2-.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36-3-.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36-5-.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36-1-.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36-6-.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36-6-.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.36-4-.jpeg
+  - /images/damhertenlaan-7-appartement-1.jpg
+  - /images/damhertenlaan-7-appartement-2.jpg
+  - /images/damhertenlaan-7-appartement-3.jpg
+  - /images/damhertenlaan-7-appartement-4.jpg
+  - /images/damhertenlaan-7-appartement-5.jpg
+  - /images/damhertenlaan-7-appartement-6.jpg
+  - /images/damhertenlaan-7-appartement-7.jpg
+  - /images/damhertenlaan-7-appartement-8.jpg
+  - /images/damhertenlaan-7-appartement-7.jpg
+  - /images/damhertenlaan-7-appartement-9.jpg
 vaste_kosten: 25
 epc: B
 staat: goede staat

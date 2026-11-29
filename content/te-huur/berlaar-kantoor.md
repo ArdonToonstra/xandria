@@ -7,6 +7,6 @@ property_type: Kantoor
 address: Berlaar
 gemeente: Berlaar
 images:
-  - /images/whatsapp-image-2026-03-06-at-09.55.37.jpeg
+  - /images/berlaar-kantoor-1.jpg
 ---
 Nog toe te voegen

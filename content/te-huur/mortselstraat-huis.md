@@ -9,6 +9,6 @@ bedrooms: 3
 gemeente: Edegem
 garden: true
 images:
-  - /images/mortselstraat-foto.png
+  - /images/mortselstraat-huis-1.png
 ---
 Nog aan tevullen

@@ -11,7 +11,7 @@ bedrooms: 3
 gemeente: Edegem
 balcony: true
 images:
-  - /images/gevel.jpg
+  - /images/ernest-jouretlaan-44-appartement-1.jpg
 ---
 Ontdek dit grote appartement van ca. 10 m², ideaal voor wie op zoek is naar comfortabel wonen op een toplocatie. Gelegen op de 1e verdieping van een kleinschalig gebouw met 5 appartementen.
 

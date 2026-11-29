@@ -9,9 +9,9 @@ address: Grijpegemplein 16, 2650 Edegem
 surface: 20
 gemeente: Edegem
 images:
-  - /images/whatsapp-image-2025-09-16-at-19.09.57.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.57-2-.jpeg
-  - /images/whatsapp-image-2025-09-16-at-19.09.57-1-.jpeg
+  - /images/grijpegemplein-16-garage-1.jpg
+  - /images/grijpegemplein-16-garage-2.jpg
+  - /images/grijpegemplein-16-garage-3.jpg
 ---
 Op zoek naar een veilige en droge plek voor uw auto, motor, inboedel of bedrijfsvoorraad? Deze uitstekend onderhouden garagebox aan de Grijpegemplein 16, Edegem is per direct beschikbaar.
 

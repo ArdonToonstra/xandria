@@ -10,6 +10,6 @@ bedrooms: 1
 gemeente: Mortsel
 garden: true
 images:
-  - /images/damhertenlaan-9.png
+  - /images/damhertenlaan-9-appartement-1.png
 ---
 Nog aan te vullen
